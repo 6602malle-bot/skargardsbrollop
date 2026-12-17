@@ -263,6 +263,17 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
 .region .pic img.photo{transition:transform .5s}
 .transit{border-left:3px solid #000;padding:4px 0 4px 14px;margin:0 0 20px}
 .transit p{margin:6px 0 0;font-size:15px}
+.filters{position:sticky}
+.fscroll{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid #000;background:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.fscroll:hover{background:#000;color:#fff}
+.fscroll.prev{left:8px}.fscroll.next{right:8px}
+.filters.fl:before,.filters.fr:after{content:"";position:absolute;top:0;bottom:0;width:64px;z-index:2;pointer-events:none}
+.filters.fl:before{left:0;background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,0))}
+.filters.fr:after{right:0;background:linear-gradient(270deg,#fff 40%,rgba(255,255,255,0))}
+.filters .wrap{cursor:grab;user-select:none;-webkit-user-select:none}
+.filters .wrap.dragging{cursor:grabbing}
+.filters .wrap.dragging .chip{pointer-events:none}
+@media(hover:none){.fscroll{display:none}}
 </style>
 </head>
 <body>
@@ -533,7 +544,7 @@ function viewHome(mode) {
     <form class="searchbar" id="searchform" role="search"><label class="sr" for="q">Sök</label><input id="q" type="search" placeholder="Sök ö, ort eller lokal – t.ex. Käringön, Vaxholm, båt" value="${esc(S.f.q)}" autocomplete="off"><button class="btn pri">Sök</button></form>
     <div class="stats"><div><b>${all.length}</b>platser</div><div><b>${nReg}</b>skärgårdar</div><div><b>${nProf}</b>med profil på Bröllopsguiden</div></div>
   </div></section>`}
-  <div class="filters" id="filters"><div class="wrap">
+  <div class="filters" id="filters"><button class="fscroll prev" type="button" data-fs="-1" aria-label="Visa föregående filter" hidden>‹</button><button class="fscroll next" type="button" data-fs="1" aria-label="Visa fler filter" hidden>›</button><div class="wrap">
     <select class="chip" id="f-region" aria-label="Skärgård"><option value="">Alla skärgårdar</option>${Object.entries(S.regions).map(([k, r]) => `<option value="${esc(k)}"${S.f.region === k ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select>
     <span class="sep"></span>
     <button class="chip${!S.f.type ? ' on' : ''}" data-type="">Alla</button>
@@ -567,11 +578,27 @@ function viewHome(mode) {
   bindHome(); initMap(); update(); fitRegion(false);
 }
 function typesInUse() { const order = Object.keys(TYPE_DEFAULT); return [...new Set(visible().map(p => p.type))].sort((a, b) => order.indexOf(a) - order.indexOf(b)); }
+/* Filterraden: pilar, mushjul och dra med musen när chipsen inte får plats */
+function bindChipScroll() {
+  const box = $('#filters'), row = $('#filters .wrap'); if (!box || !row) return;
+  const upd = () => { const max = row.scrollWidth - row.clientWidth - 2;
+    $('.fscroll.prev', box).hidden = row.scrollLeft <= 2; $('.fscroll.next', box).hidden = row.scrollLeft >= max;
+    box.classList.toggle('fl', row.scrollLeft > 2); box.classList.toggle('fr', row.scrollLeft < max); };
+  row.addEventListener('scroll', upd, {passive: true}); new ResizeObserver(upd).observe(row); upd();
+  box.addEventListener('click', e => { const b = e.target.closest('[data-fs]'); if (b) row.scrollBy({left: +b.dataset.fs * row.clientWidth * .7, behavior: 'smooth'}); });
+  row.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && row.scrollWidth > row.clientWidth) { const before = row.scrollLeft; row.scrollLeft += e.deltaY; if (row.scrollLeft !== before) e.preventDefault(); } }, {passive: false});
+  let d = null;
+  row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; d = {x: e.clientX, l: row.scrollLeft, moved: false}; });
+  addEventListener('pointermove', e => { if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 5) { d.moved = true; row.classList.add('dragging'); } if (d.moved) row.scrollLeft = d.l - dx; });
+  addEventListener('pointerup', () => { if (d?.moved) { row.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, {capture: true, once: true}); } d = null; row.classList.remove('dragging'); });
+}
+
 function bindHome() {
   $('#searchform')?.addEventListener('submit', e => { e.preventDefault(); scrollToExplore(); });
   $('#q')?.addEventListener('input', e => { S.f.q = e.target.value; update(); });
   $('#f-region').addEventListener('change', e => { S.f.region = e.target.value; history.replaceState(null, '', e.target.value ? '#region/' + e.target.value : '#utforska'); update(); fitRegion(); });
   $('#f-guests').addEventListener('change', e => { S.f.guests = +e.target.value; update(); });
+  bindChipScroll();
   $('#filters').addEventListener('click', e => { const t = e.target.closest('[data-type]'); if (t) { S.f.type = t.dataset.type; $$('[data-type]').forEach(b => b.classList.toggle('on', b === t)); update(); fitRegion(); }
     const g = e.target.closest('[data-tog]'); if (g) { S.f[g.dataset.tog] = !S.f[g.dataset.tog]; g.classList.toggle('on', S.f[g.dataset.tog]); update(); } });
   const cards = $('#cards');
