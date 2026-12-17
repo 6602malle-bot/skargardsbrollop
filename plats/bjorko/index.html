@@ -648,7 +648,7 @@ function renderSync() {
   const fmt = t => t ? new Date(t).toLocaleString('sv-SE', {dateStyle: 'medium', timeStyle: 'short'}) : '–';
   const pending = s.requestedAt && (!s.lastSyncAt || s.requestedAt > s.lastSyncAt);
   el.innerHTML = `<h2>Synka till publika kopian och Git</h2>
-    <p class="muted" style="margin-top:0">Knappen sparar en begäran. Nästa gång Claude synkar (be om det i chatten) uppdateras den publika kopian för utloggade besökare och Git-sajten med sidor, sitemap och karta.</p>
+    <p class="muted" style="margin-top:0">Knappen sparar en begäran. En schemalagd körning kollar varje timme kl. 07–22 och uppdaterar då den publika kopian för utloggade besökare och Git-sajten med sidor, sitemap och bilder.</p>
     <div class="adminbar"><button class="btn gold" id="syncbtn"${pending ? ' disabled' : ''}>${pending ? 'Synk begärd' : 'Synka nu'}</button>
     <span class="status ${pending ? 'warn' : s.status === 'ok' ? 'ok' : ''}">${pending ? 'Väntar på synk sedan ' + fmt(s.requestedAt) : 'Senast synkad: ' + fmt(s.lastSyncAt)}${s.message ? ' · ' + esc(s.message) : ''}</span></div>`;
   $('#syncbtn').addEventListener('click', async () => { try { const ref = S.db.doc('config/sync'), cur = (await ref.get()); await ref.set({...(cur.exists ? cur.data() : {}), requestedAt: Date.now(), status: 'requested'}); toast('Synk begärd'); } catch (err) { console.error(err); toast('Det gick inte att spara begäran.'); } });
