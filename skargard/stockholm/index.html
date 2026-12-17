@@ -312,7 +312,7 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
       <li><a href="https://6602malle-bot.github.io/brollopsguiden-magazine/" target="_blank" rel="noopener">Bröllopsguiden Magazine</a></li>
     </ul></div>
   </div>
-  <div class="fine">Uppgifterna är sammanställda från platsernas och turistorganisationernas egna sidor. Kontrollera alltid kapacitet, priser och säsong direkt med platsen. Kartdata: Natural Earth (public domain)<span id="osm-credit" hidden> och © OpenStreetMap-bidragsgivare</span>.</div>
+  <div class="fine">Uppgifterna är sammanställda från platsernas och turistorganisationernas egna sidor. Kontrollera alltid kapacitet, priser och säsong direkt med platsen. Kartdata: Natural Earth (public domain)<span id="osm-credit" hidden> och © OpenStreetMap-bidragsgivare</span>. <a href="#" id="cookie-settings" hidden style="color:inherit">Ändra val om kakor</a></div>
 </div></footer>
 <script>
 window.SKG_STATIC = true; window.SKG_TILES = {"url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "maxZoom": 19, "maxNativeZoom": 19, "attribution": "\u00a9 \u003ca href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap\u003c/a>-bidragsgivare"}; if (!location.hash) history.replaceState(null, '', '#region/stockholm');
@@ -696,9 +696,10 @@ function viewAdmin() {
     ${rows.map(p => `<tr class="${p.published === false ? 'off' : ''}" data-q="${esc((p.name + ' ' + p.area + ' ' + p.region).toLowerCase())}"><td><b>${esc(p.name)}</b><br><small class="muted">${esc(p.area)}</small></td><td>${esc(typeName(p.type))}</td><td>${esc(regName(p.region))}</td><td>${p.profile ? '✓' : '–'}</td><td>${p.premium ? '★' : '–'}</td><td>${p.published === false ? 'Dold' : 'Publicerad'}</td><td style="white-space:nowrap"><a class="btn sm" href="#admin/${encodeURIComponent(p.id)}">Redigera</a> <a class="btn sm" href="#plats/${encodeURIComponent(p.id)}">Visa</a></td></tr>`).join('')}
     </tbody></table></div></div>
     <div class="panel" id="heropanel"></div>
+    <div class="panel" id="trackpanel"></div>
     <div class="panel" id="syncpanel"></div>
   </div>`;
-  renderHeroPanel();
+  renderHeroPanel(); renderTrackPanel();
   $('#a-q').addEventListener('input', e => { const q = e.target.value.toLowerCase(); $$('#a-rows tr').forEach(r => r.hidden = q && !r.dataset.q.includes(q)); });
   renderSync();
 }
@@ -779,6 +780,31 @@ async function storeImage(file, max, key) {
 function shrink(file, max = 1000, q = .72) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const k = Math.min(1, max / img.width), c = document.createElement('canvas'); c.width = img.width * k | 0; c.height = img.height * k | 0;
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', q)); }; img.onerror = rej; img.src = URL.createObjectURL(file); }); }
 
+/* ---------- Statistik och spårningskod (används bara på Git-sajten) ---------- */
+function renderTrackPanel() {
+  const el = $('#trackpanel'); if (!el) return; const st = S.site || {};
+  el.innerHTML = `<h2>Statistik och spårningskod</h2>
+    <p class="muted" style="margin-top:0">Läggs in på Git-sajten vid nästa synk. Koden körs inte här i artefakten. Kod som sätter kakor (Google Analytics, Meta-pixel m.fl.) kräver besökarens samtycke enligt GDPR – kryssa då i rutan nedan så visas en samtyckesruta först.</p>
+    <div class="form">
+      <label>GoatCounter-kod (utan kakor)<input id="t-gc" placeholder="t.ex. skargardsbrollop" value="${esc(st.goatcounter || '')}"></label>
+      <label>CARTO-kartnyckel<input id="t-carto" placeholder="nyckel från carto.com/basemaps/apikey" value="${esc(st.cartoKey || '')}"></label>
+      <label class="full">Egen kod i &lt;head&gt; (t.ex. Google Analytics, Google Tag Manager, Meta-pixel)<textarea id="t-head" spellcheck="false" style="font:13px/1.5 ui-monospace,Menlo,monospace;min-height:150px" placeholder="<!-- Klistra in koden som leverantören ger dig -->">${esc(st.trackingHead || '')}</textarea></label>
+      <label class="full">Egen kod direkt efter &lt;body&gt; (valfri, t.ex. Tag Managers noscript-del)<textarea id="t-body" spellcheck="false" style="font:13px/1.5 ui-monospace,Menlo,monospace;min-height:80px">${esc(st.trackingBody || '')}</textarea></label>
+      <div class="row"><label><input type="checkbox" id="t-consent"${st.trackingConsent !== false ? ' checked' : ''}> Visa samtyckesruta och kör den egna koden först när besökaren godkänt</label></div>
+      <div class="row"><button class="btn pri" id="t-save" type="button">Spara</button><span class="muted" style="font-size:13px">Synka sedan för att lägga ut på Git-sajten.</span></div>
+    </div>`;
+  $('#t-save').addEventListener('click', async () => {
+    const gc = $('#t-gc').value.trim().toLowerCase();
+    if (gc && !/^[a-z0-9-]+$/.test(gc)) return toast('GoatCounter-koden får bara innehålla a–z, 0–9 och bindestreck.');
+    const key = $('#t-carto').value.trim(); if (key && !/^[\w.-]+$/.test(key)) return toast('Kartnyckeln ser inte rätt ut.');
+    const head = $('#t-head').value, body = $('#t-body').value;
+    if ((head + body).length > 20000) return toast('Koden är för lång (max 20 000 tecken).');
+    try { const ref = S.db.doc('config/site'), cur = await ref.get();
+      await ref.set({...(cur.exists ? cur.data() : {}), goatcounter: gc, cartoKey: key, trackingHead: head, trackingBody: body, trackingConsent: $('#t-consent').checked, updatedAt: Date.now()});
+      toast('Sparat – klicka Synka nu för att lägga ut det'); } catch (err) { console.error(err); toast('Det gick inte att spara.'); }
+  });
+}
+
 /* ---------- Bakgrundsbild i hero ---------- */
 function regImg(r) { return r && /^pub\/[\w\/.-]+$/.test(r.img || '') ? r.img : ''; }
 function heroSrc() { const st = S.site || {}; if (!SKG_STATIC && st.heroAsset && /^[\w-]+$/.test(st.heroAsset)) return '/_blob/' + st.heroAsset; if (st.heroImg && S.images[st.heroImg]) return S.images[st.heroImg]; if (st.heroSrc && /^pub\/[\w\/.-]+$/.test(st.heroSrc)) return st.heroSrc; if (SKG_STATIC && safeUrl(st.heroUrl)) return safeUrl(st.heroUrl); return ''; }
@@ -825,7 +851,7 @@ async function init() {
     refresh(); }, err => { console.error(err); S.dbState = 'error'; refresh(); });
   db.doc('config/site').onSnapshot(d => { S.site = {...(S.pub.site || {}), ...(d.exists ? d.data() : {})};
     if (S.site.heroImg && !S.images[S.site.heroImg]) db.doc('images/' + S.site.heroImg).get().then(x => { if (x.exists) { S.images[S.site.heroImg] = x.data().src; refreshHero(); } }).catch(() => {});
-    refreshHero(); }, console.warn);
+    refreshHero(); if (!$('#trackpanel textarea:focus, #trackpanel input:focus')) renderTrackPanel(); }, console.warn);
   if (S.canEdit) db.doc('config/sync').onSnapshot(d => { S.sync = d.exists ? d.data() : {}; renderSync(); }, console.warn);
   render();
 }

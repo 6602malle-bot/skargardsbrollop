@@ -9,6 +9,11 @@ import html, json, os, re
 from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(os.path.join(ROOT, 'tools', 'site.json')))
+SITE = (json.load(open(os.path.join(ROOT, 'pub', 'places.json'))).get('site') or {})
+# Inställningar från artefaktens Admin (synkade till pub/places.json) går före tools/site.json
+CFG.setdefault('tiles', {})
+if SITE.get('cartoKey'): CFG['tiles'] = {**CFG['tiles'], 'provider': 'carto', 'key': SITE['cartoKey']}
+if SITE.get('goatcounter'): CFG['goatcounter'] = SITE['goatcounter']
 URL = CFG['url'].rstrip('/') + '/'
 # Kartbilder: CARTO med egen nyckel om den finns i site.json, annars OpenStreetMaps standardservrar.
 _t = CFG.get('tiles') or {}
@@ -19,6 +24,22 @@ else:
     TILES = {'url': 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', 'maxZoom': 19, 'maxNativeZoom': 19,
              'attribution': '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsgivare'}
 GC = (CFG.get('goatcounter') or '').strip()
+# Egen spårningskod från Admin. Med samtycke: koden ligger i <template> och körs först när besökaren sagt ja.
+TH, TB = (SITE.get('trackingHead') or '').strip(), (SITE.get('trackingBody') or '').strip()
+CONSENT = '''<template id="skg-track-head">{head}</template><template id="skg-track-body">{body}</template>
+<div id="skg-consent" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:300;max-width:560px;margin:0 auto;background:#000;color:#fff;padding:18px 20px;font:15px/1.5 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)">
+<p style="margin:0 0 12px">Vi vill använda kakor för att förstå hur sajten används. Är det okej?</p>
+<button type="button" data-c="yes" style="background:#fff;color:#000;border:0;padding:10px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer">Godkänn</button>
+<button type="button" data-c="no" style="background:transparent;color:#fff;border:1px solid #fff;padding:10px 18px;font:600 12px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-left:8px">Nej tack</button></div>
+<script>(function(){{
+function run(id,target){{var t=document.getElementById(id);if(!t)return;var f=t.content.cloneNode(true);f.querySelectorAll('script').forEach(function(o){{var n=document.createElement('script');for(var i=0;i<o.attributes.length;i++)n.setAttribute(o.attributes[i].name,o.attributes[i].value);n.text=o.textContent;o.replaceWith(n)}});target.appendChild(f)}}
+function go(){{run('skg-track-head',document.head);run('skg-track-body',document.body)}}
+var c=null;try{{c=localStorage.getItem('skg-consent')}}catch(e){{}}
+var l=document.getElementById('cookie-settings');if(l){{l.hidden=false;l.addEventListener('click',function(e){{e.preventDefault();try{{localStorage.removeItem('skg-consent')}}catch(x){{}}location.reload()}})}}
+if(c==='yes')go();else if(c!=='no'){{var b=document.getElementById('skg-consent');b.hidden=false;b.addEventListener('click',function(e){{var v=e.target.getAttribute('data-c');if(!v)return;try{{localStorage.setItem('skg-consent',v)}}catch(x){{}}b.hidden=true;if(v==='yes')go()}})}}
+}})();</script>
+'''
+
 STATS = (f'<script data-goatcounter="https://{GC}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if GC and __import__('re').fullmatch(r'[a-z0-9-]+', GC) else '')
 E = lambda s: html.escape(str(s or ''), quote=True)
 data = json.load(open(os.path.join(ROOT, 'pub', 'places.json')))
@@ -104,9 +125,13 @@ def page(headhtml, body, base='', start=''):
     s = SRC
     s = re.sub(r'<title>.*?</title>\n', '', s, flags=re.S)
     s = re.sub(r'<meta name="(claude:search|description)"[^>]*>\n', '', s)
-    s = s.replace('<!--HEAD-->', (f'<base href="{base}">\n' if base else '') + headhtml + LEAF.replace('{B}', '') + STATS)
+    s = s.replace('<!--HEAD-->', (f'<base href="{base}">\n' if base else '') + headhtml + LEAF.replace('{B}', '') + STATS + (TH + '\n' if TH and SITE.get('trackingConsent') is False else ''))
     s = s.replace('/*STATIC*/', 'window.SKG_STATIC = true; window.SKG_TILES = ' + json.dumps(TILES).replace('<', '\\u003c') + ';' + (f" if (!location.hash) history.replaceState(null, '', '#{start}');" if start else ''))
     s = s.replace('<a href="#admin" data-nav="admin" id="nav-admin" hidden>Admin</a>', '<span id="nav-admin" hidden></span>')
+    if (TH or TB) and SITE.get('trackingConsent') is not False:
+        s = s.replace('</body>', CONSENT.format(head=TH, body=TB) + '</body>', 1)
+    elif TB:
+        s = s.replace('<body>', '<body>\n' + TB, 1)
     s = s.replace('<main id="app"><!--PRERENDER--></main>', f'<main id="app">{body}</main>')
     return s
 def write(rel, s):
