@@ -163,7 +163,8 @@
     "Spa",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/12/714966015_1646176960844996_9150015301664641202_n-scaled.jpg"
   },
   {
    "id": "grinda",
@@ -185,7 +186,8 @@
     "Boende",
     "Sommar"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/bild-brollop-grinda-e1770761862145-2.jpg"
   },
   {
    "id": "arholma",
@@ -206,7 +208,8 @@
     "Ytterskärgården",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/01/17567294827292.jpeg"
   },
   {
    "id": "var-gard",
@@ -227,7 +230,8 @@
     "Nära stan",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/02/17405789827163.jpg"
   },
   {
    "id": "hotel-j",
@@ -249,7 +253,8 @@
     "Boende",
     "Havsutsikt"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/05/MNO_8106.jpg"
   },
   {
    "id": "nynas-havsbad",
@@ -270,7 +275,8 @@
     "Havsbad",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/11/17635556608493.jpeg"
   },
   {
    "id": "lido",
@@ -291,7 +297,8 @@
     "Ö",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/03/17279586815554-scaled.jpg"
   },
   {
    "id": "haringe",
@@ -333,7 +340,8 @@
     "Herrgård",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/12/627061757_18360429532205231_6600967811116024826_n.jpg"
   },
   {
    "id": "fredriksborg",
@@ -354,7 +362,8 @@
     "Fästning",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/09/17585268983541.jpeg"
   },
   {
    "id": "elfvik",
@@ -375,7 +384,8 @@
     "Herrgård",
     "Nära stan"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/10/17598283136860.jpeg"
   },
   {
    "id": "nyckelviken",
@@ -396,7 +406,8 @@
     "Herrgård",
     "Nära stan"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/06/17192340727403.jpg"
   },
   {
    "id": "engsholm",
@@ -417,7 +428,8 @@
     "Slott",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/04/1-6-scaled.jpg"
   },
   {
    "id": "bomans",
@@ -438,7 +450,8 @@
     "Småstad",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/09/17289933789988.jpg"
   },
   {
    "id": "stockholms-strom",
@@ -458,7 +471,8 @@
    "tags": [
     "Transfer"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/03/1710591040.jpg"
   },
   {
    "id": "borgila",
@@ -478,7 +492,8 @@
    "tags": [
     "Fest ombord"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/12/17340173128131.jpg"
   },
   {
    "id": "charm-charter",
@@ -498,7 +513,8 @@
    "tags": [
     "Charter"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/04/17169639446328.webp"
   },
   {
    "id": "tofta",
@@ -520,7 +536,8 @@
     "Boende",
     "Hela helgen"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/09/17576632537697.jpeg"
   },
   {
    "id": "lotshotellet",
@@ -648,7 +665,8 @@
     "Egen ö",
     "Skaldjur"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/04/Firefly-1-scaled.jpg"
   },
   {
    "id": "grebys",
@@ -732,7 +750,8 @@
     "Fästning",
     "Historisk miljö"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/09/17580297588350.jpeg"
   },
   {
    "id": "segelmakeriet",
@@ -752,7 +771,8 @@
    "tags": [
     "Hamnmiljö"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/718043132_864030166777635_895029108612233274_n-scaled.jpg"
   },
   {
    "id": "styrso",
@@ -858,7 +878,8 @@
     "Kallbadhus",
     "Havet runt om"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/03/17298625958665.jpg"
   },
   {
    "id": "gottskar",
@@ -879,7 +900,8 @@
     "Boende",
     "Havsutsikt"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/03/1-45-1.png"
   },
   {
    "id": "stenungsogarden",
@@ -900,7 +922,8 @@
     "Gård",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/04/1712990229.jpeg"
   },
   {
    "id": "gustafsberg",
@@ -921,7 +944,8 @@
     "Badort",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/09/17255404128418.webp"
   },
   {
    "id": "uddevalla-batar",
@@ -1005,7 +1029,8 @@
    "tags": [
     "Festsal"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/06/17500796819658.jpeg"
   },
   {
    "id": "blomsterladan",
@@ -1025,7 +1050,8 @@
    "tags": [
     "Blommor"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/03/17423944609136-scaled.jpg"
   },
   {
    "id": "tjaro",
@@ -1130,7 +1156,8 @@
     "Innanför muren",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/12/slottss-scaled.jpg"
   },
   {
    "id": "gogotland",
@@ -1150,7 +1177,8 @@
    "tags": [
     "Planering"
    ],
-   "published": true
+   "published": true,
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/03/20250528-264-scaled.jpg"
   },
   {
    "id": "st-anna",

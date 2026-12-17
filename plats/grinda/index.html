@@ -11,10 +11,10 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Skärgårdsbröllop – Bröllopsguiden"><meta property="og:locale" content="sv_SE">
 <meta property="og:title" content="Grinda – festlokal i Grinda | Skärgårdsbröllop"><meta property="og:description" content="Naturskön ö i mellanskärgården med värdshus, klippor och bryggor. Gästerna kommer med skärgårdsbåt."><meta property="og:url" content="https://6602malle-bot.github.io/skargardsbrollop/plats/grinda/">
-<meta property="og:image" content="https://6602malle-bot.github.io/skargardsbrollop/og/site.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Grinda – festlokal i Grinda | Skärgårdsbröllop"><meta name="twitter:description" content="Naturskön ö i mellanskärgården med värdshus, klippor och bryggor. Gästerna kommer med skärgårdsbåt."><meta name="twitter:image" content="https://6602malle-bot.github.io/skargardsbrollop/og/site.jpg">
+<meta property="og:image" content="https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/bild-brollop-grinda-e1770761862145-2.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Grinda – festlokal i Grinda | Skärgårdsbröllop"><meta name="twitter:description" content="Naturskön ö i mellanskärgården med värdshus, klippor och bryggor. Gästerna kommer med skärgårdsbåt."><meta name="twitter:image" content="https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/bild-brollop-grinda-e1770761862145-2.jpg">
 <meta name="theme-color" content="#000000"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M32 54S16 37 16 26a16 16 0 0 1 32 0c0 11-16 28-16 28z' fill='%23fff'/%3E%3C/svg%3E">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EventVenue", "name": "Grinda", "description": "Naturskön ö i mellanskärgården med värdshus, klippor och bryggor. Gästerna kommer med skärgårdsbåt.", "url": "https://6602malle-bot.github.io/skargardsbrollop/plats/grinda/", "geo": {"@type": "GeoCoordinates", "latitude": 59.411, "longitude": 18.564}, "address": {"@type": "PostalAddress", "addressLocality": "Grinda", "addressRegion": "Stockholms skärgård", "addressCountry": "SE"}, "sameAs": ["https://brollopsguiden.com/se/leverantor/grinda-brollop/"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Skärgårdsbröllop", "item": "https://6602malle-bot.github.io/skargardsbrollop/"}, {"@type": "ListItem", "position": 2, "name": "Stockholms skärgård", "item": "https://6602malle-bot.github.io/skargardsbrollop/skargard/stockholm/"}, {"@type": "ListItem", "position": 3, "name": "Grinda", "item": "https://6602malle-bot.github.io/skargardsbrollop/plats/grinda/"}]}]}</script><link rel="stylesheet" href="vendor/leaflet.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "EventVenue", "name": "Grinda", "description": "Naturskön ö i mellanskärgården med värdshus, klippor och bryggor. Gästerna kommer med skärgårdsbåt.", "url": "https://6602malle-bot.github.io/skargardsbrollop/plats/grinda/", "geo": {"@type": "GeoCoordinates", "latitude": 59.411, "longitude": 18.564}, "address": {"@type": "PostalAddress", "addressLocality": "Grinda", "addressRegion": "Stockholms skärgård", "addressCountry": "SE"}, "sameAs": ["https://brollopsguiden.com/se/leverantor/grinda-brollop/"], "image": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/bild-brollop-grinda-e1770761862145-2.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Skärgårdsbröllop", "item": "https://6602malle-bot.github.io/skargardsbrollop/"}, {"@type": "ListItem", "position": 2, "name": "Stockholms skärgård", "item": "https://6602malle-bot.github.io/skargardsbrollop/skargard/stockholm/"}, {"@type": "ListItem", "position": 3, "name": "Grinda", "item": "https://6602malle-bot.github.io/skargardsbrollop/plats/grinda/"}]}]}</script><link rel="stylesheet" href="vendor/leaflet.css">
 <link rel="stylesheet" href="vendor/MarkerCluster.css">
 <script src="vendor/leaflet.js"></script>
 <script src="vendor/leaflet.markercluster.js"></script>
@@ -246,6 +246,19 @@ footer img{height:44px;filter:invert(1)}
 .status.warn{background:#fff;border:1px solid #000}
 .adminbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .adminbar input{height:46px;border:1px solid #cfccc5;padding:0 12px;font:inherit;min-width:220px}
+.pic,.hero2{position:relative}
+img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card .pic>img.photo{transition:transform .5s}
+.hero.img{background:#000 var(--hero) var(--hpos,center)/cover no-repeat;color:#fff;border-bottom:0}
+.hero.img:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.55))}
+.hero.img .wrap{position:relative;padding-top:clamp(80px,12vw,160px);padding-bottom:clamp(60px,9vw,120px)}
+.hero.img p.lead,.hero.img .stats div,.hero.img .stats b{color:#fff}
+.hero.img .searchbar{border-bottom-color:#fff}
+.hero.img .searchbar input{color:#fff}
+.hero.img .searchbar input::placeholder{color:rgba(255,255,255,.75)}
+.hero.img .btn{background:#fff;color:#000;border-color:#fff}
+.hero.img .btn:hover{background:transparent;color:#fff}
+@media(max-width:720px){.heroadm{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -279,7 +292,7 @@ const SKG_STATIC = !!window.SKG_STATIC;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const safeUrl = u => /^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
-const S = {pub: null, places: [], regions: {}, types: {}, map: null, db: null, me: null, canEdit: false, fav: new Set(),
+const S = {site: {}, pub: null, places: [], regions: {}, types: {}, map: null, db: null, me: null, canEdit: false, fav: new Set(),
   f: {q: '', region: '', type: '', stay: false, boat: false, guests: 0}, hl: null, dbState: 'none', sync: {}, images: {}};
 const TYPE_COLOR = new Proxy({}, {get: () => '#000'});
 const TYPE_DEFAULT = {lokal: 'Festlokal', hotell: 'Hotell & boende', restaurang: 'Restaurang', bat: 'Båt & transfer', vigsel: 'Vigselplats', planering: 'Planering', florist: 'Florist', fotograf: 'Fotograf', catering: 'Catering', musik: 'Musik'};
@@ -298,9 +311,14 @@ function toggleFav(id) { S.fav.has(id) ? S.fav.delete(id) : S.fav.add(id); saveF
 
 /* ---------- Illustrerade bilder (inga externa bilder i artefakten) ---------- */
 function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-function art(p) { const w = 400, h = 250;
-  if (p.img && S.images[p.img]) return `<img src="${S.images[p.img]}" alt="${esc(p.name)}" loading="lazy">`;
-  if (p.imgSrc && /^(pub\/|https:\/\/)/.test(p.imgSrc)) return `<img src="${esc(p.imgSrc)}" alt="${esc(p.name)}" loading="lazy">`;
+function photo(p) {
+  if (p.img && S.images[p.img]) return S.images[p.img];
+  if (p.imgSrc && /^pub\/[\w\/.-]+$/.test(p.imgSrc)) return p.imgSrc;
+  if (SKG_STATIC && safeUrl(p.imgUrl)) return safeUrl(p.imgUrl);
+  return '';
+}
+function art(p) { const ph = photo(p); return illo(p) + (ph ? `<img class="photo" data-fb="1" src="${esc(ph)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer">` : ''); }
+function illo(p) { const w = 400, h = 250;
   const r = hash(p.id || p.name), rnd = i => ((r >> (i * 3)) & 255) / 255;
   const pal = {stockholm: ['#cfe1e8', '#a9c7d3', '#5f8a76', '#e9d9b8'], vastkusten: ['#d9e7ec', '#9dbccb', '#b89f8a', '#efe2c6'], hogakusten: ['#d6e2e6', '#8fb1bf', '#4f6e5a', '#e6dcc8'], blekinge: ['#d8e8e6', '#a3c6c2', '#6c9466', '#eee0bf'], gotland: ['#e3ecee', '#b2ccd4', '#c8bda4', '#f1e7cf'], ostergotland: ['#d4e5e6', '#a2c3c6', '#6f9670', '#ecdfbf']}[p.region] || ['#d5e6ec', '#a9c7d3', '#6c8f78', '#ece0c3'];
   const sun = 60 + rnd(1) * 280, hz = 120 + rnd(2) * 25;
@@ -476,7 +494,7 @@ function viewHome(mode) {
   setMeta(mode === 'fav' ? 'Min lista – Skärgårdsbröllop' : 'Skärgårdsbröllop – bröllopslokaler och leverantörer i Sveriges skärgårdar');
   $('#app').innerHTML = `
   ${mode === 'fav' ? `<section class="hero"><div class="wrap"><div class="eyebrow">Sparat i den här webbläsaren</div><h1>Min <em>lista</em></h1><p class="lead">Platserna du har sparat med hjärtat.</p></div></section>` : `
-  <section class="hero"><div class="wrap">
+  <section class="hero${heroSrc() ? ' img' : ''}"${heroSrc() ? ` style="--hero:url('${esc(heroSrc())}');--hpos:${esc(S.site.heroPos || 'center')}"` : ''}><div class="wrap">
     <div class="eyebrow">Destination · Sveriges skärgårdar</div>
     <h1>Skärgårds&shy;bröllop</h1>
     <p class="lead">Bröllopslokaler, hotell, båtar och leverantörer i Sveriges skärgårdar – från Bohusläns klippor till Höga Kustens berg. Allt på en karta.</p>
@@ -618,8 +636,10 @@ function viewAdmin() {
     <div style="overflow-x:auto;margin-top:14px"><table class="atable"><thead><tr><th>Namn</th><th>Typ</th><th>Skärgård</th><th>Profil</th><th>Status</th><th></th></tr></thead><tbody id="a-rows">
     ${rows.map(p => `<tr class="${p.published === false ? 'off' : ''}" data-q="${esc((p.name + ' ' + p.area + ' ' + p.region).toLowerCase())}"><td><b>${esc(p.name)}</b><br><small class="muted">${esc(p.area)}</small></td><td>${esc(typeName(p.type))}</td><td>${esc(regName(p.region))}</td><td>${p.profile ? '✓' : '–'}</td><td>${p.published === false ? 'Dold' : 'Publicerad'}</td><td style="white-space:nowrap"><a class="btn sm" href="#admin/${encodeURIComponent(p.id)}">Redigera</a> <a class="btn sm" href="#plats/${encodeURIComponent(p.id)}">Visa</a></td></tr>`).join('')}
     </tbody></table></div></div>
+    <div class="panel" id="heropanel"></div>
     <div class="panel" id="syncpanel"></div>
   </div>`;
+  renderHeroPanel();
   $('#a-q').addEventListener('input', e => { const q = e.target.value.toLowerCase(); $$('#a-rows tr').forEach(r => r.hidden = q && !r.dataset.q.includes(q)); });
   renderSync();
 }
@@ -652,7 +672,9 @@ function viewEdit(id) {
     <label>Instagram<input name="instagram" placeholder="@konto" value="${esc(p.instagram || '')}"></label>
     <label class="full">Taggar (kommaseparerade)<input name="tags" value="${esc((p.tags || []).join(', '))}"></label>
     <label>Källa (länk)<input name="src" type="text" inputmode="url" value="${esc(p.src || '')}"></label>
-    <label>Bild (valfri)<input name="img" type="file" accept="image/*"></label>
+    <label>Bild (ladda upp)<input name="img" type="file" accept="image/*"></label>
+    <label class="full">Bild-URL från profilen (används på Git-sajten)<input name="imgUrl" type="text" inputmode="url" placeholder="https://brollopsguiden.b-cdn.net/…" value="${esc(p.imgUrl || '')}"></label>
+    ${p.img && S.images[p.img] ? '<div class="row"><label><input type="checkbox" name="noimg"> Ta bort uppladdad bild</label></div>' : ''}
     <div class="row"><label><input type="checkbox" name="stay"${p.stay ? ' checked' : ''}> Boende på plats</label><label><input type="checkbox" name="boat"${p.boat ? ' checked' : ''}> Nås med båt</label><label><input type="checkbox" name="published"${p.published !== false ? ' checked' : ''}> Publicerad</label></div>
     <div class="row"><label>Lat <input name="lat" type="number" step="0.0001" value="${p.lat}" style="width:120px"></label><label>Lng <input name="lng" type="number" step="0.0001" value="${p.lng}" style="width:120px"></label><span class="muted" style="font-size:13px">Klicka på kartan för att flytta nålen.</span></div>
     <div class="pickmap" id="pickmap"></div>
@@ -666,24 +688,47 @@ function viewEdit(id) {
     const nid = isNew ? g('name').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'plats-' + Date.now() : p.id;
     if (isNew && S.places.some(x => x.id === nid)) return toast('Det finns redan en plats med det namnet.');
     const data = {name: g('name'), type: g('type'), region: g('region'), area: g('area'), guests: +g('guests') || null, desc: g('desc'), profile: safeUrl(g('profile')), web: safeUrl(g('web')), email: g('email'),
-      instagram: g('instagram'), tags: g('tags').split(',').map(s => s.trim()).filter(Boolean), src: safeUrl(g('src')), stay: !!fd.get('stay'), boat: !!fd.get('boat'), published: !!fd.get('published'),
+      instagram: g('instagram'), imgUrl: safeUrl(g('imgUrl')), tags: g('tags').split(',').map(s => s.trim()).filter(Boolean), src: safeUrl(g('src')), stay: !!fd.get('stay'), boat: !!fd.get('boat'), published: !!fd.get('published'),
       lat: +g('lat'), lng: +g('lng'), updatedAt: Date.now()};
     if (!data.name || !isFinite(data.lat) || !isFinite(data.lng)) return toast('Fyll i namn och läge.');
     try {
+      if (fd.get('noimg')) data.img = null;
       const file = fd.get('img'); if (file && file.size) { const url = await shrink(file); const iid = 'img-' + nid; await S.db.doc('images/' + iid).set({src: url}); S.images[iid] = url; data.img = iid; }
       await S.db.doc('places/' + nid).set({...(S.dbDocs?.[nid] || {}), ...data, deleted: false}); toast('Sparat'); location.hash = 'admin';
     } catch (err) { console.error(err); toast('Det gick inte att spara. Har du redigeringsbehörighet?'); } });
   $('#delbtn')?.addEventListener('click', async () => { if (!confirm(`Ta bort ${p.name}? Den försvinner från sajten vid nästa synk.`)) return;
     try { await S.db.doc('places/' + p.id).set({deleted: true, updatedAt: Date.now()}); toast('Borttagen'); location.hash = 'admin'; } catch (err) { console.error(err); toast('Det gick inte att ta bort.'); } });
 }
-function shrink(file) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const k = Math.min(1, 1000 / img.width), c = document.createElement('canvas'); c.width = img.width * k | 0; c.height = img.height * k | 0;
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', .72)); }; img.onerror = rej; img.src = URL.createObjectURL(file); }); }
+function shrink(file, max = 1000, q = .72) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const k = Math.min(1, max / img.width), c = document.createElement('canvas'); c.width = img.width * k | 0; c.height = img.height * k | 0;
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', q)); }; img.onerror = rej; img.src = URL.createObjectURL(file); }); }
+
+/* ---------- Bakgrundsbild i hero ---------- */
+function heroSrc() { const st = S.site || {}; if (st.heroImg && S.images[st.heroImg]) return S.images[st.heroImg]; if (st.heroSrc && /^pub\/[\w\/.-]+$/.test(st.heroSrc)) return st.heroSrc; if (SKG_STATIC && safeUrl(st.heroUrl)) return safeUrl(st.heroUrl); return ''; }
+function refreshHero() { const h = $('.hero'); if (h && S.mode !== 'fav' && $('#searchform')) { const src = heroSrc(); h.classList.toggle('img', !!src); if (src) { h.style.setProperty('--hero', `url('${src.replace(/'/g, '%27')}')`); h.style.setProperty('--hpos', S.site.heroPos || 'center'); } else h.removeAttribute('style'); } renderHeroPanel(); }
+function renderHeroPanel() {
+  const el = $('#heropanel'); if (!el) return; const src = heroSrc(), st = S.site || {};
+  el.innerHTML = `<h2>Bakgrundsbild på startsidan</h2><p class="muted" style="margin-top:0">Visas bakom rubriken. Välj en liggande bild, gärna minst 1800 px bred. Texten blir vit ovanpå en mörk ton.</p>
+    <div style="display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start" class="heroadm">
+      <div style="aspect-ratio:16/9;background:var(--sand) center/cover no-repeat;${src ? `background-image:url('${esc(src)}');background-position:${esc(st.heroPos || 'center')}` : ''};display:grid;place-items:center;color:var(--muted);font-size:13px">${src ? '' : 'Ingen bild vald'}</div>
+      <div class="form" style="grid-template-columns:1fr">
+        <label>Ladda upp bild<input type="file" id="hero-file" accept="image/*"></label>
+        <label>Bildens fokus<select id="hero-pos">${[['center', 'Mitten'], ['top', 'Överkant'], ['bottom', 'Underkant'], ['left', 'Vänster'], ['right', 'Höger']].map(([v, t]) => `<option value="${v}"${(st.heroPos || 'center') === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label>Eller bild-URL för Git-sajten<input type="text" id="hero-url" inputmode="url" placeholder="https://" value="${esc(st.heroUrl || '')}"></label>
+        <div class="row"><button class="btn pri" id="hero-save" type="button">Spara</button>${src || st.heroUrl ? '<button class="btn" id="hero-del" type="button">Ta bort bilden</button>' : ''}</div>
+      </div></div>`;
+  const save = async patch => { try { const ref = S.db.doc('config/site'), cur = await ref.get(); await ref.set({...(cur.exists ? cur.data() : {}), ...patch, updatedAt: Date.now()}); toast('Sparat'); } catch (err) { console.error(err); toast('Det gick inte att spara.'); } };
+  $('#hero-save').addEventListener('click', async () => { const f = $('#hero-file').files[0], patch = {heroPos: $('#hero-pos').value, heroUrl: safeUrl($('#hero-url').value)};
+    try { if (f) { const url = await shrink(f, 1800, .74); await S.db.doc('images/hero').set({src: url}); S.images.hero = url; patch.heroImg = 'hero'; } } catch (err) { console.error(err); return toast('Bilden kunde inte sparas. Prova en mindre bild.'); }
+    save(patch); });
+  $('#hero-del')?.addEventListener('click', () => { delete S.images.hero; save({heroImg: null, heroUrl: ''}); });
+}
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.fb) t.remove(); }, true);
 
 /* ---------- Start ---------- */
 async function init() {
   loadFav();
   try { await fetchPub(); } catch (err) { console.error(err); $('#app').innerHTML = '<div class="wrap" style="padding:60px 0"><p>Sidan kunde inte laddas. Ladda om om en stund.</p></div>'; return; }
-  S.regions = S.pub.regions || {}; S.types = S.pub.types || {}; merge([]); S.loaded = true;
+  S.regions = S.pub.regions || {}; S.types = S.pub.types || {}; S.site = {...(S.pub.site || {})}; merge([]); S.loaded = true;
   if (SKG_STATIC) $('#osm-credit').hidden = !window.L;
   render(); addEventListener('hashchange', render);
   const use = SKG_STATIC ? null : window.claude?.use; if (!use) return;
@@ -696,6 +741,9 @@ async function init() {
     merge(snap.docs.map(d => ({id: d.id, ...d.data()})));
     for (const p of S.places) if (p.img && !S.images[p.img]) db.doc('images/' + p.img).get().then(d => { if (d.exists) { S.images[p.img] = d.data().src; refresh(); } }).catch(() => {});
     refresh(); }, err => { console.error(err); S.dbState = 'error'; refresh(); });
+  db.doc('config/site').onSnapshot(d => { S.site = {...(S.pub.site || {}), ...(d.exists ? d.data() : {})};
+    if (S.site.heroImg && !S.images[S.site.heroImg]) db.doc('images/' + S.site.heroImg).get().then(x => { if (x.exists) { S.images[S.site.heroImg] = x.data().src; refreshHero(); } }).catch(() => {});
+    refreshHero(); }, console.warn);
   if (S.canEdit) db.doc('config/sync').onSnapshot(d => { S.sync = d.exists ? d.data() : {}; renderSync(); }, console.warn);
   render();
 }

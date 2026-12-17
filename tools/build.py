@@ -64,19 +64,21 @@ LEAF = '''<link rel="stylesheet" href="{B}vendor/leaflet.css">
 </style>'''
 FAV = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M32 54S16 37 16 26a16 16 0 0 1 32 0c0 11-16 28-16 28z' fill='%23fff'/%3E%3C/svg%3E"
 
-def head(title, desc, url, extra=''):
+def head(title, desc, url, extra='', image=None):
+    image = image or URL + 'og/site.jpg'
     return f'''<title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(url)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME} – Bröllopsguiden"><meta property="og:locale" content="sv_SE">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(url)}">
-<meta property="og:image" content="{URL}og/site.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{URL}og/site.jpg">
+<meta property="og:image" content="{E(image)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(image)}">
 <meta name="theme-color" content="#000000"><link rel="icon" href="{FAV}">
 {extra}'''
 def ld(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
 SCHEMA = {'lokal': 'EventVenue', 'hotell': 'Hotel', 'restaurang': 'Restaurant', 'bat': 'BoatTerminal', 'vigsel': 'Church', 'florist': 'Florist', 'planering': 'LocalBusiness'}
+pimg = lambda p: (URL + p['imgSrc']) if p.get('imgSrc') else p.get('imgUrl') or ''
 def place_ld(p):
     o = {'@type': SCHEMA.get(p['type'], 'LocalBusiness'), 'name': p['name'], 'description': p.get('desc', ''), 'url': URL + f"plats/{p['id']}/",
          'geo': {'@type': 'GeoCoordinates', 'latitude': p['lat'], 'longitude': p['lng']},
@@ -84,6 +86,7 @@ def place_ld(p):
     same = [u for u in (p.get('web'), p.get('profile')) if u]
     if same: o['sameAs'] = same
     if p.get('guests'): o['maximumAttendeeCapacity'] = p['guests']
+    if pimg(p): o['image'] = pimg(p)
     return o
 
 def page(headhtml, body, base='', start=''):
@@ -134,7 +137,7 @@ for p in places:
     b = (f'<div class="wrap" style="padding:40px 0"><p><a href="./">{NAME}</a> › <a href="skargard/{p["region"]}/">{E(r.get("name", ""))}</a></p>'
          f'<h1>{E(p["name"])}</h1><p>{E(tn)} · {E(p["area"])} · {E(r.get("name", ""))}</p><p>{E(p.get("desc"))}</p>'
          + (f'<p>Upp till {p["guests"]} gäster.</p>' if p.get('guests') else '') + f'<ul>{links}</ul></div>')
-    write(f"plats/{p['id']}/index.html", page(head(t, d, u, j), b, base='../../', start=f"plats/{p['id']}")); urls.append((u, '0.6'))
+    write(f"plats/{p['id']}/index.html", page(head(t, d, u, j, pimg(p)), b, base='../../', start=f"plats/{p['id']}")); urls.append((u, '0.6'))
 
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{E(u)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n')
