@@ -317,6 +317,7 @@ function toggleFav(id) { S.fav.has(id) ? S.fav.delete(id) : S.fav.add(id); saveF
 /* ---------- Illustrerade bilder (inga externa bilder i artefakten) ---------- */
 function hash(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function photo(p) {
+  if (!SKG_STATIC && p.imgAsset && /^[\w-]+$/.test(p.imgAsset)) return '/_blob/' + p.imgAsset;
   if (p.img && S.images[p.img]) return S.images[p.img];
   if (p.imgSrc && /^pub\/[\w\/.-]+$/.test(p.imgSrc)) return p.imgSrc;
   if (SKG_STATIC && safeUrl(p.imgUrl)) return safeUrl(p.imgUrl);
@@ -705,17 +706,27 @@ function viewEdit(id) {
     if (!data.name || !isFinite(data.lat) || !isFinite(data.lng)) return toast('Fyll i namn och läge.');
     try {
       if (fd.get('noimg')) data.img = null;
-      const file = fd.get('img'); if (file && file.size) { const url = await shrink(file); const iid = 'img-' + nid; await S.db.doc('images/' + iid).set({src: url}); S.images[iid] = url; data.img = iid; }
+      if (fd.get('noimg')) data.imgAsset = null;
+      const file = fd.get('img'); if (file && file.size) { const up = await storeImage(file, 1400, 'img-' + nid); Object.assign(data, up); }
       await S.db.doc('places/' + nid).set({...(S.dbDocs?.[nid] || {}), ...data, deleted: false}); toast('Sparat'); location.hash = 'admin';
     } catch (err) { console.error(err); toast('Det gick inte att spara. Har du redigeringsbehörighet?'); } });
   $('#delbtn')?.addEventListener('click', async () => { if (!confirm(`Ta bort ${p.name}? Den försvinner från sajten vid nästa synk.`)) return;
     try { await S.db.doc('places/' + p.id).set({deleted: true, updatedAt: Date.now()}); toast('Borttagen'); location.hash = 'admin'; } catch (err) { console.error(err); toast('Det gick inte att ta bort.'); } });
 }
+/* Bilder: laddas upp som filer (assets, upp till 32 MB). Utan assets sparas en mindre JPEG i databasen. */
+function toBlob(file, max, q) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const k = Math.min(1, max / img.width), c = document.createElement('canvas'); c.width = img.width * k | 0; c.height = img.height * k | 0;
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); c.toBlob(b => b ? res(b) : rej(new Error('Bilden kunde inte läsas')), 'image/jpeg', q); }; img.onerror = () => rej(new Error('Filen är ingen bild som webbläsaren kan läsa')); img.src = URL.createObjectURL(file); }); }
+async function storeImage(file, max, key) {
+  if (S.assets) { const blob = await toBlob(file, max, .82); const a = await S.assets.upload(blob); return {imgAsset: a.id}; }
+  // reserv: databasen – krymp tills bilden är under ~600 kB
+  for (const [m, q] of [[max, .72], [1600, .7], [1200, .66], [900, .6]]) { const url = await shrink(file, Math.min(m, max), q); if (url.length < 800000) { await S.db.doc('images/' + key).set({src: url}); S.images[key] = url; return {img: key}; } }
+  throw new Error('Bilden är för stor');
+}
 function shrink(file, max = 1000, q = .72) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const k = Math.min(1, max / img.width), c = document.createElement('canvas'); c.width = img.width * k | 0; c.height = img.height * k | 0;
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', q)); }; img.onerror = rej; img.src = URL.createObjectURL(file); }); }
 
 /* ---------- Bakgrundsbild i hero ---------- */
-function heroSrc() { const st = S.site || {}; if (st.heroImg && S.images[st.heroImg]) return S.images[st.heroImg]; if (st.heroSrc && /^pub\/[\w\/.-]+$/.test(st.heroSrc)) return st.heroSrc; if (SKG_STATIC && safeUrl(st.heroUrl)) return safeUrl(st.heroUrl); return ''; }
+function heroSrc() { const st = S.site || {}; if (!SKG_STATIC && st.heroAsset && /^[\w-]+$/.test(st.heroAsset)) return '/_blob/' + st.heroAsset; if (st.heroImg && S.images[st.heroImg]) return S.images[st.heroImg]; if (st.heroSrc && /^pub\/[\w\/.-]+$/.test(st.heroSrc)) return st.heroSrc; if (SKG_STATIC && safeUrl(st.heroUrl)) return safeUrl(st.heroUrl); return ''; }
 function refreshHero() { const h = $('.hero'); if (h && S.mode !== 'fav' && $('#searchform')) { const src = heroSrc(); h.classList.toggle('img', !!src); if (src) { h.style.setProperty('--hero', `url('${src.replace(/'/g, '%27')}')`); h.style.setProperty('--hpos', S.site.heroPos || 'center'); } else h.removeAttribute('style'); } renderHeroPanel(); }
 function renderHeroPanel() {
   const el = $('#heropanel'); if (!el) return; const src = heroSrc(), st = S.site || {};
@@ -730,9 +741,9 @@ function renderHeroPanel() {
       </div></div>`;
   const save = async patch => { try { const ref = S.db.doc('config/site'), cur = await ref.get(); await ref.set({...(cur.exists ? cur.data() : {}), ...patch, updatedAt: Date.now()}); toast('Sparat'); } catch (err) { console.error(err); toast('Det gick inte att spara.'); } };
   $('#hero-save').addEventListener('click', async () => { const f = $('#hero-file').files[0], patch = {heroPos: $('#hero-pos').value, heroUrl: safeUrl($('#hero-url').value)};
-    try { if (f) { const url = await shrink(f, 1800, .74); await S.db.doc('images/hero').set({src: url}); S.images.hero = url; patch.heroImg = 'hero'; } } catch (err) { console.error(err); return toast('Bilden kunde inte sparas. Prova en mindre bild.'); }
+    try { if (f) { toast('Laddar upp bilden …'); const up = await storeImage(f, 2400, 'hero'); if (up.imgAsset) { patch.heroAsset = up.imgAsset; patch.heroImg = null; } else { patch.heroImg = up.img; patch.heroAsset = null; } } } catch (err) { console.error(err); return toast('Bilden kunde inte sparas: ' + (err?.message || 'okänt fel')); }
     save(patch); });
-  $('#hero-del')?.addEventListener('click', () => { delete S.images.hero; save({heroImg: null, heroUrl: ''}); });
+  $('#hero-del')?.addEventListener('click', () => { delete S.images.hero; save({heroImg: null, heroAsset: null, heroUrl: ''}); });
 }
 document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.fb) t.remove(); }, true);
 
@@ -745,6 +756,7 @@ async function init() {
   render(); addEventListener('hashchange', render);
   const use = SKG_STATIC ? null : window.claude?.use; if (!use) return;
   const [db, user] = await Promise.all([use('db'), use('user')]); S.db = db;
+  use('assets').then(a => { S.assets = a; }).catch(() => {});
   if (user) { try { S.me = await user.me(); S.canEdit = !!S.me?.canEdit; } catch {} }
   if (!db) { if (S.canEdit) render(); return; }
   S.dbState = 'wait';

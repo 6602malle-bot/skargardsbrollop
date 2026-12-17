@@ -1,7 +1,7 @@
 """Lägger in ändringar från artefaktens databas i den publika kopian (pub/).
 
 Användning: python3 tools/sync.py db.json && python3 tools/build.py
-db.json: {"places": [{"id", "data"}], "site": {...}, "images": {"<id>": "data:image/jpeg;base64,…"}}
+db.json: {"places": [{"id", "data"}], "site": {...}, "images": {"<bild-id eller asset-id>": "data:image/jpeg;base64,… eller sökväg till nedladdad fil"}}
 - En plats med "deleted": true tas bort.
 - Uppladdade bilder sparas som pub/img/<id>.jpg (platser) och pub/hero.jpg (startsidan)."""
 import base64, json, os, sys
@@ -10,10 +10,11 @@ P = os.path.join(ROOT, 'pub', 'places.json')
 pub = json.load(open(P)); by = {p['id']: p for p in pub['places']}
 db = json.load(open(sys.argv[1])); images = db.get('images', {})
 def save_img(key, rel):
-    data = images.get(key, '')
-    if not data.startswith('data:image/'): return False
+    data = images.get(key, '') or ''
     path = os.path.join(ROOT, 'pub', rel); os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'wb').write(base64.b64decode(data.split(',', 1)[1])); return True
+    if data.startswith('data:image/'): open(path, 'wb').write(base64.b64decode(data.split(',', 1)[1])); return True
+    if data and os.path.isfile(data): open(path, 'wb').write(open(data, 'rb').read()); return True
+    return False
 KEEP = ['name', 'type', 'region', 'area', 'lat', 'lng', 'guests', 'stay', 'boat', 'web', 'profile', 'email', 'instagram', 'src', 'desc', 'tags', 'published', 'imgUrl', 'premium']
 added = changed = removed = 0
 for d in db.get('places', []):
@@ -21,7 +22,8 @@ for d in db.get('places', []):
     if x.get('deleted'):
         removed += by.pop(i, None) is not None; continue
     new = {**by.get(i, {'id': i}), **{k: x[k] for k in KEEP if k in x}}
-    if 'img' in x:
+    if x.get('imgAsset') and save_img(x['imgAsset'], f'img/{i}.jpg'): new['imgSrc'] = f'pub/img/{i}.jpg'
+    elif 'img' in x:
         if x['img'] and save_img(x['img'], f'img/{i}.jpg'): new['imgSrc'] = f'pub/img/{i}.jpg'
         elif not x['img']: new.pop('imgSrc', None)
     if i not in by: added += 1
@@ -31,7 +33,8 @@ site = db.get('site') or {}
 st = pub.setdefault('site', {})
 for k in ('heroPos', 'heroUrl'):
     if k in site: st[k] = site[k]
-if 'heroImg' in site:
+if site.get('heroAsset') and save_img(site['heroAsset'], 'hero.jpg'): st['heroSrc'] = 'pub/hero.jpg'
+elif 'heroImg' in site:
     if site['heroImg'] and save_img(site['heroImg'], 'hero.jpg'): st['heroSrc'] = 'pub/hero.jpg'
     elif not site['heroImg']: st.pop('heroSrc', None)
 pub['places'] = sorted(by.values(), key=lambda p: (p['region'], p['name']))
