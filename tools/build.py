@@ -8,7 +8,18 @@ Webbadressen ställs in i tools/site.json."""
 import html, json, os, re
 from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = json.load(open(os.path.join(ROOT, 'tools', 'site.json')))['url'].rstrip('/') + '/'
+CFG = json.load(open(os.path.join(ROOT, 'tools', 'site.json')))
+URL = CFG['url'].rstrip('/') + '/'
+# Kartbilder: CARTO med egen nyckel om den finns i site.json, annars OpenStreetMaps standardservrar.
+_t = CFG.get('tiles') or {}
+if _t.get('provider') == 'carto' and _t.get('key'):
+    TILES = {'url': f"https://basemaps.cartocdn.com/rastertiles/{_t.get('style', 'light_all')}/{{z}}/{{x}}/{{y}}.png?key={_t['key']}", 'maxZoom': 20, 'maxNativeZoom': 18,
+             'attribution': '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsgivare, © <a href="https://carto.com/attribution/">CARTO</a>'}
+else:
+    TILES = {'url': 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', 'maxZoom': 19, 'maxNativeZoom': 19,
+             'attribution': '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsgivare'}
+GC = (CFG.get('goatcounter') or '').strip()
+STATS = (f'<script data-goatcounter="https://{GC}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n' if GC and __import__('re').fullmatch(r'[a-z0-9-]+', GC) else '')
 E = lambda s: html.escape(str(s or ''), quote=True)
 data = json.load(open(os.path.join(ROOT, 'pub', 'places.json')))
 REG, TYPES = data['regions'], data['types']
@@ -93,8 +104,8 @@ def page(headhtml, body, base='', start=''):
     s = SRC
     s = re.sub(r'<title>.*?</title>\n', '', s, flags=re.S)
     s = re.sub(r'<meta name="(claude:search|description)"[^>]*>\n', '', s)
-    s = s.replace('<!--HEAD-->', (f'<base href="{base}">\n' if base else '') + headhtml + LEAF.replace('{B}', ''))
-    s = s.replace('/*STATIC*/', 'window.SKG_STATIC = true;' + (f" if (!location.hash) history.replaceState(null, '', '#{start}');" if start else ''))
+    s = s.replace('<!--HEAD-->', (f'<base href="{base}">\n' if base else '') + headhtml + LEAF.replace('{B}', '') + STATS)
+    s = s.replace('/*STATIC*/', 'window.SKG_STATIC = true; window.SKG_TILES = ' + json.dumps(TILES).replace('<', '\\u003c') + ';' + (f" if (!location.hash) history.replaceState(null, '', '#{start}');" if start else ''))
     s = s.replace('<a href="#admin" data-nav="admin" id="nav-admin" hidden>Admin</a>', '<span id="nav-admin" hidden></span>')
     s = s.replace('<main id="app"><!--PRERENDER--></main>', f'<main id="app">{body}</main>')
     return s

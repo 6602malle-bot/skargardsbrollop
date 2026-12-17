@@ -315,7 +315,7 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
   <div class="fine">Uppgifterna är sammanställda från platsernas och turistorganisationernas egna sidor. Kontrollera alltid kapacitet, priser och säsong direkt med platsen. Kartdata: Natural Earth (public domain)<span id="osm-credit" hidden> och © OpenStreetMap-bidragsgivare</span>.</div>
 </div></footer>
 <script>
-window.SKG_STATIC = true; if (!location.hash) history.replaceState(null, '', '#plats/tofta');
+window.SKG_STATIC = true; window.SKG_TILES = {"url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "maxZoom": 19, "maxNativeZoom": 19, "attribution": "\u00a9 \u003ca href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap\u003c/a>-bidragsgivare"}; if (!location.hash) history.replaceState(null, '', '#plats/tofta');
 const SKG_STATIC = !!window.SKG_STATIC;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -491,7 +491,8 @@ class SvgMap {
 class LeafletMap {
   constructor(el, opt = {}) { this.opt = opt; this.items = []; el.classList.add('map'); el.style.cursor = 'auto';
     this.m = L.map(el, {zoomControl: !opt.mini, attributionControl: true, scrollWheelZoom: !opt.mini}).setView([60.5, 16], 5);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(this.m);
+    const T = window.SKG_TILES || {url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsgivare'};
+    L.tileLayer(T.url, {maxZoom: T.maxZoom || 19, maxNativeZoom: T.maxNativeZoom || 18, attribution: T.attribution, detectRetina: !!T.retina}).addTo(this.m);
     this.layer = L.markerClusterGroup ? L.markerClusterGroup({showCoverageOnHover: false, maxClusterRadius: 44}) : L.layerGroup(); this.m.addLayer(this.layer); this.top = L.layerGroup().addTo(this.m); this.mk = {};
     if (opt.onPick) this.m.on('click', e => opt.onPick(e.latlng.lat, e.latlng.lng));
     this.ready = Promise.resolve(); new ResizeObserver(() => this.m.invalidateSize()).observe(el); }
@@ -808,6 +809,8 @@ async function init() {
   S.regions = S.pub.regions || {}; S.types = S.pub.types || {}; S.site = {...(S.pub.site || {})}; merge([]); S.loaded = true;
   if (SKG_STATIC) $('#osm-credit').hidden = !window.L;
   render(); addEventListener('hashchange', render);
+  // Besöksstatistik (GoatCounter, utan kakor): räkna även vyer som byts via #-adresser
+  addEventListener('hashchange', () => { try { window.goatcounter?.count?.({path: location.pathname + location.hash}); } catch {} });
   const use = SKG_STATIC ? null : window.claude?.use; if (!use) return;
   const [db, user] = await Promise.all([use('db'), use('user')]); S.db = db;
   use('assets').then(a => { S.assets = a; }).catch(() => {});

@@ -467,7 +467,8 @@ class SvgMap {
 class LeafletMap {
   constructor(el, opt = {}) { this.opt = opt; this.items = []; el.classList.add('map'); el.style.cursor = 'auto';
     this.m = L.map(el, {zoomControl: !opt.mini, attributionControl: true, scrollWheelZoom: !opt.mini}).setView([60.5, 16], 5);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(this.m);
+    const T = window.SKG_TILES || {url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bidragsgivare'};
+    L.tileLayer(T.url, {maxZoom: T.maxZoom || 19, maxNativeZoom: T.maxNativeZoom || 18, attribution: T.attribution, detectRetina: !!T.retina}).addTo(this.m);
     this.layer = L.markerClusterGroup ? L.markerClusterGroup({showCoverageOnHover: false, maxClusterRadius: 44}) : L.layerGroup(); this.m.addLayer(this.layer); this.top = L.layerGroup().addTo(this.m); this.mk = {};
     if (opt.onPick) this.m.on('click', e => opt.onPick(e.latlng.lat, e.latlng.lng));
     this.ready = Promise.resolve(); new ResizeObserver(() => this.m.invalidateSize()).observe(el); }
@@ -784,6 +785,8 @@ async function init() {
   S.regions = S.pub.regions || {}; S.types = S.pub.types || {}; S.site = {...(S.pub.site || {})}; merge([]); S.loaded = true;
   if (SKG_STATIC) $('#osm-credit').hidden = !window.L;
   render(); addEventListener('hashchange', render);
+  // Besöksstatistik (GoatCounter, utan kakor): räkna även vyer som byts via #-adresser
+  addEventListener('hashchange', () => { try { window.goatcounter?.count?.({path: location.pathname + location.hash}); } catch {} });
   const use = SKG_STATIC ? null : window.claude?.use; if (!use) return;
   const [db, user] = await Promise.all([use('db'), use('user')]); S.db = db;
   use('assets').then(a => { S.assets = a; }).catch(() => {});
