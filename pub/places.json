@@ -717,7 +717,15 @@
    "premium": true,
    "imgSrc": "pub/img/sandhamn.jpg",
    "pt": true,
-   "transit": "Waxholmsbolagets båtar från Stavsnäs och Strömkajen. Sommartid även Strömmas Cinderellabåtar från Strandvägen."
+   "transit": "Waxholmsbolagets båtar från Stavsnäs och Strömkajen. Sommartid även Strömmas Cinderellabåtar från Strandvägen.",
+   "gallery": [
+    {
+     "src": "pub/img/sandhamn-2.jpg"
+    },
+    {
+     "src": "pub/img/sandhamn-3.jpg"
+    }
+   ]
   },
   {
    "id": "smadalaro",
