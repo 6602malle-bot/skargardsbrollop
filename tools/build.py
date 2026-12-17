@@ -103,6 +103,24 @@ def write(rel, s):
 def plist(items, pre=''):
     return '<ul>' + ''.join(f'<li><a href="{pre}plats/{p["id"]}/">{E(p["name"])}</a> – {E(TYPES.get(p["type"], p["type"]))}, {E(p["area"])}</li>' for p in items) + '</ul>'
 
+
+# ---------- GEO: geografiska metataggar och svar som AI-sökmotorer kan citera ----------
+ISO = {'stockholm': 'SE-AB', 'vastkusten': 'SE-O', 'hogakusten': 'SE-Y', 'blekinge': 'SE-K', 'gotland': 'SE-I', 'ostergotland': 'SE-E'}
+def geo_meta(lat, lng, region, placename):
+    return (f'<meta name="geo.region" content="{ISO.get(region, "SE")}"><meta name="geo.placename" content="{E(placename)}">'
+            f'<meta name="geo.position" content="{lat:.5f};{lng:.5f}"><meta name="ICBM" content="{lat:.5f}, {lng:.5f}">'
+            f'<meta property="place:location:latitude" content="{lat:.5f}"><meta property="place:location:longitude" content="{lng:.5f}">\n')
+def faq(qas):
+    qas = [(q, a) for q, a in qas if a]
+    html_ = '<section><h2>Vanliga frågor</h2>' + ''.join(f'<h3>{E(q)}</h3><p>{E(a)}</p>' for q, a in qas) + '</section>'
+    return html_, {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qas]}
+def facts(p, r, tn):
+    rows = [('Typ', tn), ('Ort', p.get('area')), ('Skärgård', r.get('name')), ('Max antal gäster', p.get('guests')),
+            ('Boende på plats', 'Ja' if p.get('stay') else 'Nej'), ('Nås med båt', 'Ja' if p.get('boat') else 'Nej'),
+            ('Kommunal båt eller färja', 'Ja' if p.get('pt') else 'Nej'), ('Koordinater', f"{p['lat']:.4f}, {p['lng']:.4f}"),
+            ('Uppgifterna senast kontrollerade', TODAY)]
+    return '<h2>Snabbfakta</h2><dl>' + ''.join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in rows if v not in (None, '')) + '</dl>'
+
 # ---------- startsida ----------
 body = f'<div class="wrap" style="padding:40px 0"><h1>{NAME}</h1><p>{E(DESC)}</p>' + ''.join(
     f'<h2><a href="skargard/{k}/">{E(r["name"])}</a></h2><p>{E(r["desc"])}</p>' + plist([p for p in places if p['region'] == k]) for k, r in REG.items()) + '</div>'
@@ -110,7 +128,17 @@ J = ld({'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebSite', '@id': URL + '#site', 'name': NAME, 'url': URL, 'inLanguage': 'sv-SE', 'publisher': {'@type': 'Organization', 'name': 'Bröllopsguiden', 'url': 'https://brollopsguiden.se/'}},
     {'@type': 'ItemList', 'name': 'Bröllopslokaler och leverantörer i Sveriges skärgårdar', 'numberOfItems': len(places),
      'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': URL + f"plats/{p['id']}/", 'name': p['name']} for i, p in enumerate(places)]}]})
-write('index.html', page(head(f'{NAME} – bröllopslokaler och leverantörer i Sveriges skärgårdar', DESC, URL, J), body))
+counts = {k: sum(1 for p in places if p['region'] == k) for k in REG}
+hf, hld = faq([
+    ('Var kan man gifta sig i skärgården i Sverige?', f"{NAME} listar {len(places)} bröllopslokaler, hotell, båtar och leverantörer i sex skärgårdar: " + ', '.join(f"{REG[k]['name']} ({n})" for k, n in counts.items()) + '.'),
+    ('Vilka skärgårdsplatser når gästerna med kollektivtrafik?', 'Med kommunal båt eller avgiftsfri färja når man bland annat ' + ', '.join(p['name'] for p in places if p.get('pt')) + '.'),
+    ('Vilka platser har boende för bröllopsgästerna?', ', '.join(p['name'] for p in places if p.get('stay')) + '.'),
+    ('Vad ska man tänka på inför ett skärgårdsbröllop?', 'Boka båtar och sista turen hem i god tid, ha en plan för vind och regen, låt gärna bröllopet bli en hel helg med boende, och tänk på att många öar bara har öppet maj–september.'),
+])
+body = body.replace('</div>', hf + '</div>', 1) if False else body[:-6] + hf + '</div>'
+J = J[:-len('</script>')]
+J = J.replace(']}', ', ' + json.dumps(hld, ensure_ascii=False).replace('<', '\\u003c') + ']}', 1) if False else J + '</script>' + ld({'@context': 'https://schema.org', **hld})
+write('index.html', page(head(f'{NAME} – bröllopslokaler och leverantörer i Sveriges skärgårdar', DESC, URL, geo_meta(62.0, 16.0, '', 'Sverige') + J), body))
 
 # ---------- skärgårdar ----------
 urls = [(URL, '1.0')]
@@ -122,9 +150,15 @@ for k, r in REG.items():
         {'@type': 'CollectionPage', 'name': t, 'url': u, 'isPartOf': {'@id': URL + '#site'}, 'about': {'@type': 'Place', 'name': r['name'], 'geo': {'@type': 'GeoCoordinates', 'latitude': r['lat'], 'longitude': r['lng']}}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': URL}, {'@type': 'ListItem', 'position': 2, 'name': r['name'], 'item': u}]},
         {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': place_ld(p)} for i, p in enumerate(items)]}]})
+    rf, rld = faq([
+        (f"Vilka bröllopslokaler finns i {r['name']}?", ', '.join(f"{p['name']} ({p['area']})" for p in items) + '.'),
+        (f"Kan gästerna åka kollektivt till bröllopet i {r['name']}?", ' '.join(f"{p['name']}: {p['transit']}" for p in items if p.get('pt') and p.get('transit'))),
+        (f"Vilka platser i {r['name']} har boende?", ', '.join(p['name'] for p in items if p.get('stay')) + ('.' if any(p.get('stay') for p in items) else '')),
+    ])
+    j += ld({'@context': 'https://schema.org', **rld})
     cr = r.get('credit') or {}
-    b = f'<div class="wrap" style="padding:40px 0"><p><a href="./">{NAME}</a></p><h1>Bröllop i {E(r["name"])}</h1><p>{E(r["desc"])}</p>{plist(items)}' + (f'<p><small>Bild: {E(cr.get("caption"))} – foto {E(cr.get("author"))}, {E(cr.get("license"))}, <a href="{E(cr.get("source"))}">Wikimedia Commons</a></small></p>' if cr else '') + '</div>'
-    write(f'skargard/{k}/index.html', page(head(t, d, u, j, URL + r['img'] if r.get('img') else None), b, base='../../', start=f'region/{k}')); urls.append((u, '0.8'))
+    b = f'<div class="wrap" style="padding:40px 0"><p><a href="./">{NAME}</a></p><h1>Bröllop i {E(r["name"])}</h1><p>{E(r["desc"])}</p>{plist(items)}{rf}' + (f'<p><small>Bild: {E(cr.get("caption"))} – foto {E(cr.get("author"))}, {E(cr.get("license"))}, <a href="{E(cr.get("source"))}">Wikimedia Commons</a></small></p>' if cr else '') + '</div>'
+    write(f'skargard/{k}/index.html', page(head(t, d, u, geo_meta(r['lat'], r['lng'], k, r['name']) + j, URL + r['img'] if r.get('img') else None), b, base='../../', start=f'region/{k}')); urls.append((u, '0.8'))
 
 # ---------- platser ----------
 for p in places:
@@ -134,13 +168,33 @@ for p in places:
     j = ld({'@context': 'https://schema.org', '@graph': [dict(place_ld(p), **{'@context': None} if False else {}),
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': URL},
          {'@type': 'ListItem', 'position': 2, 'name': r.get('name', ''), 'item': URL + f"skargard/{p['region']}/"}, {'@type': 'ListItem', 'position': 3, 'name': p['name'], 'item': u}]}]})
+    pf, pld = faq([
+        (f"Hur tar man sig till {p['name']}?", p.get('transit') or (f"{p['name']} ligger i {p['area']} i {r.get('name', '')} och nås med bil eller buss." if not p.get('boat') else '')),
+        (f"Hur många gäster får plats på {p['name']}?", f"Upp till {p['guests']} gäster enligt platsens egna uppgifter." if p.get('guests') else ''),
+        (f"Finns det boende vid {p['name']}?", 'Ja, det finns boende på plats.' if p.get('stay') else ''),
+    ])
+    if pld['mainEntity']: j += ld({'@context': 'https://schema.org', **pld})
     links = ''.join(f'<li><a href="{E(UTM(x, "seo-" + p["id"]) if k == "profile" else x)}" rel="noopener">{lbl}</a></li>' for k, lbl in (('profile', 'Profil på Bröllopsguiden'), ('web', 'Webbplats')) if (x := p.get(k)))
     b = (f'<div class="wrap" style="padding:40px 0"><p><a href="./">{NAME}</a> › <a href="skargard/{p["region"]}/">{E(r.get("name", ""))}</a></p>'
          f'<h1>{E(p["name"])}</h1><p>{E(tn)} · {E(p["area"])} · {E(r.get("name", ""))}</p><p>{E(p.get("desc"))}</p>'
-         + (f'<p>Upp till {p["guests"]} gäster.</p>' if p.get('guests') else '') + (f'<h2>Så tar ni er dit</h2><p>{E(p["transit"])}</p>' if p.get('transit') else '') + f'<ul>{links}</ul></div>')
-    write(f"plats/{p['id']}/index.html", page(head(t, d, u, j, pimg(p)), b, base='../../', start=f"plats/{p['id']}")); urls.append((u, '0.6'))
+         + (f'<p>Upp till {p["guests"]} gäster.</p>' if p.get('guests') else '') + (f'<h2>Så tar ni er dit</h2><p>{E(p["transit"])}</p>' if p.get('transit') else '') + f'<ul>{links}</ul>' + facts(p, r, tn) + (pf if pld['mainEntity'] else '') + '</div>')
+    write(f"plats/{p['id']}/index.html", page(head(t, d, u, geo_meta(p['lat'], p['lng'], p['region'], f"{p['area']}, {r.get('name', '')}") + j, pimg(p)), b, base='../../', start=f"plats/{p['id']}")); urls.append((u, '0.6'))
 
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{E(u)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n')
-write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n')
+AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bingbot']
+write('robots.txt', 'User-agent: *\nAllow: /\n\n' + ''.join(f'User-agent: {b}\nAllow: /\n\n' for b in AI) + f'Sitemap: {URL}sitemap.xml\n')
+import csv, io
+buf = io.StringIO(); w = csv.writer(buf)
+w.writerow(['namn', 'typ', 'ort', 'skargard', 'lat', 'lng', 'max_gaster', 'boende', 'nas_med_bat', 'kommunal_bat_farja', 'sa_tar_ni_er_dit', 'beskrivning', 'sida', 'profil', 'webbplats', 'kalla'])
+for p in places:
+    w.writerow([p['name'], TYPES.get(p['type'], p['type']), p.get('area'), REG.get(p['region'], {}).get('name'), p['lat'], p['lng'], p.get('guests') or '', 'ja' if p.get('stay') else 'nej', 'ja' if p.get('boat') else 'nej', 'ja' if p.get('pt') else 'nej', p.get('transit') or '', p.get('desc') or '', URL + f"plats/{p['id']}/", p.get('profile') or '', p.get('web') or '', p.get('src') or ''])
+write('data/platser.csv', buf.getvalue())
+llms = [f'# {NAME}', '', f'> {DESC}', '', f'Utgiven av Bröllopsguiden (https://brollopsguiden.se). Uppdaterad {TODAY}. Språk: svenska. Alla platser har koordinater, typ, kapacitet där den är känd, boende och hur man tar sig dit (båt, kommunal färja).', '',
+        '## Data', f'- [Alla platser som CSV]({URL}data/platser.csv): namn, typ, ort, skärgård, koordinater, gäster, boende, kollektivtrafik, källa', f'- [Sitemap]({URL}sitemap.xml)', '']
+for k, r in REG.items():
+    llms += [f"## {r['name']}", f"- [Bröllop i {r['name']}]({URL}skargard/{k}/): {r['desc']}"]
+    llms += [f"- [{p['name']}]({URL}plats/{p['id']}/): {TYPES.get(p['type'], p['type'])} i {p['area']}." + (f" Upp till {p['guests']} gäster." if p.get('guests') else '') + (' Boende på plats.' if p.get('stay') else '') + (' Kommunal båt/färja.' if p.get('pt') else '') for p in places if p['region'] == k]
+    llms.append('')
+write('llms.txt', '\n'.join(llms))
 write('.nojekyll', '')
 print(f'{len(places)} platser, {len(REG)} skärgårdar, {len(urls)} sidor')

@@ -1,0 +1,79 @@
+# Skärgårdsbröllop
+
+> Hitta bröllopslokaler, hotell, båtar och leverantörer för ett bröllop i skärgården – Stockholm, Bohuslän och Göteborg, Höga Kusten, Blekinge, Gotland och Östgötaskärgården. Allt på en karta.
+
+Utgiven av Bröllopsguiden (https://brollopsguiden.se). Uppdaterad 2026-12-17. Språk: svenska. Alla platser har koordinater, typ, kapacitet där den är känd, boende och hur man tar sig dit (båt, kommunal färja).
+
+## Data
+- [Alla platser som CSV](https://6602malle-bot.github.io/skargardsbrollop/data/platser.csv): namn, typ, ort, skärgård, koordinater, gäster, boende, kollektivtrafik, källa
+- [Sitemap](https://6602malle-bot.github.io/skargardsbrollop/sitemap.xml)
+
+## Stockholms skärgård
+- [Bröllop i Stockholms skärgård](https://6602malle-bot.github.io/skargardsbrollop/skargard/stockholm/): Närmare 30 000 öar från Arholma i norr till Landsort i söder. Skärgårdsbåtar går från Strömkajen och Stavsnäs, och många platser når ni inom en timme från stan.
+- [Arholma Nord Archipelago Lodge](https://6602malle-bot.github.io/skargardsbrollop/plats/arholma/): Hotell & boende i Arholma. Boende på plats. Kommunal båt/färja.
+- [Badholmen – Restaurang Magasinet](https://6602malle-bot.github.io/skargardsbrollop/plats/badholmen/): Festlokal i Vaxholm. Upp till 135 gäster.
+- [Bomans Hotell i Trosa](https://6602malle-bot.github.io/skargardsbrollop/plats/bomans/): Hotell & boende i Trosa. Boende på plats.
+- [Charm Charter](https://6602malle-bot.github.io/skargardsbrollop/plats/charm-charter/): Båt & transfer i Stockholm.
+- [Elfviks Herrgård](https://6602malle-bot.github.io/skargardsbrollop/plats/elfvik/): Festlokal i Lidingö. Boende på plats.
+- [Engsholms Slott](https://6602malle-bot.github.io/skargardsbrollop/plats/engsholm/): Festlokal i Mörkö. Boende på plats.
+- [Fredriksborg Hotell](https://6602malle-bot.github.io/skargardsbrollop/plats/fredriksborg/): Hotell & boende i Värmdö. Boende på plats.
+- [Fågelbro Säteri](https://6602malle-bot.github.io/skargardsbrollop/plats/fagelbro/): Festlokal i Värmdö. Boende på plats.
+- [Grinda](https://6602malle-bot.github.io/skargardsbrollop/plats/grinda/): Festlokal i Grinda. Boende på plats. Kommunal båt/färja.
+- [Hotel J](https://6602malle-bot.github.io/skargardsbrollop/plats/hotel-j/): Hotell & boende i Nacka Strand. Boende på plats. Kommunal båt/färja.
+- [Häringe Slott](https://6602malle-bot.github.io/skargardsbrollop/plats/haringe/): Festlokal i Västerhaninge. Upp till 140 gäster. Boende på plats.
+- [Lidö Värdshus](https://6602malle-bot.github.io/skargardsbrollop/plats/lido/): Hotell & boende i Lidö. Boende på plats. Kommunal båt/färja.
+- [M/S Borgila](https://6602malle-bot.github.io/skargardsbrollop/plats/borgila/): Båt & transfer i Stockholm.
+- [Nyckelvikens Herrgård](https://6602malle-bot.github.io/skargardsbrollop/plats/nyckelviken/): Festlokal i Nacka.
+- [Nynäs Havsbad](https://6602malle-bot.github.io/skargardsbrollop/plats/nynas-havsbad/): Hotell & boende i Nynäshamn. Boende på plats.
+- [Rederi Stockholms Ström](https://6602malle-bot.github.io/skargardsbrollop/plats/stockholms-strom/): Båt & transfer i Stockholm.
+- [Sandhamn Seglarhotell](https://6602malle-bot.github.io/skargardsbrollop/plats/sandhamn/): Hotell & boende i Sandhamn. Boende på plats. Kommunal båt/färja.
+- [Smådalarö Gård Hotell & Spa](https://6602malle-bot.github.io/skargardsbrollop/plats/smadalaro/): Hotell & boende i Dalarö. Boende på plats.
+- [Strömma – skärgårdsbåtar](https://6602malle-bot.github.io/skargardsbrollop/plats/stromma/): Båt & transfer i Stockholm. Upp till 190 gäster.
+- [Vaxholms Kastell – Pansarbatteriet](https://6602malle-bot.github.io/skargardsbrollop/plats/vaxholms-kastell/): Festlokal i Vaxholm.
+- [Vår Gård Saltsjöbaden](https://6602malle-bot.github.io/skargardsbrollop/plats/var-gard/): Hotell & boende i Saltsjöbaden. Boende på plats.
+
+## Bohuslän och Göteborgs skärgård
+- [Bröllop i Bohuslän och Göteborgs skärgård](https://6602malle-bot.github.io/skargardsbrollop/skargard/vastkusten/): Kala klippor, fiskelägen och skaldjur. Göteborgs södra skärgård är bilfri och nås med färja från Saltholmen.
+- [Björholmen Hotell & Restaurang](https://6602malle-bot.github.io/skargardsbrollop/plats/bjorholmen/): Hotell & boende i Tjörn. Boende på plats.
+- [Bryggvingen](https://6602malle-bot.github.io/skargardsbrollop/plats/bryggvingen/): Restaurang i Lyr. Kommunal båt/färja.
+- [Carlstens Fästning](https://6602malle-bot.github.io/skargardsbrollop/plats/carlsten/): Festlokal i Marstrand. Kommunal båt/färja.
+- [Gottskär Hotell](https://6602malle-bot.github.io/skargardsbrollop/plats/gottskar/): Hotell & boende i Onsala. Boende på plats.
+- [Grebys](https://6602malle-bot.github.io/skargardsbrollop/plats/grebys/): Festlokal i Grebbestad. Boende på plats.
+- [Gullmarsstrand Hotell & Konferens](https://6602malle-bot.github.io/skargardsbrollop/plats/gullmarsstrand/): Hotell & boende i Fiskebäckskil. Boende på plats.
+- [Gustafsbergs](https://6602malle-bot.github.io/skargardsbrollop/plats/gustafsberg/): Festlokal i Uddevalla. Boende på plats.
+- [Hampholmens Magasin](https://6602malle-bot.github.io/skargardsbrollop/plats/hampholmen/): Festlokal i Smögen.
+- [Hotel Strana](https://6602malle-bot.github.io/skargardsbrollop/plats/strana/): Hotell & boende i Hälleviksstrand. Boende på plats.
+- [Hovås Kallbadhus](https://6602malle-bot.github.io/skargardsbrollop/plats/hovas/): Festlokal i Göteborg.
+- [Kusthotellet Styrsö](https://6602malle-bot.github.io/skargardsbrollop/plats/styrso/): Hotell & boende i Styrsö. Boende på plats. Kommunal båt/färja.
+- [Kyrkorna i Göteborgs södra skärgård](https://6602malle-bot.github.io/skargardsbrollop/plats/kyrkor-gbg/): Vigselplats i Styrsö, Donsö, Brännö, Vrångö. Kommunal båt/färja.
+- [Lotshotellet Käringön](https://6602malle-bot.github.io/skargardsbrollop/plats/lotshotellet/): Hotell & boende i Käringön. Boende på plats. Kommunal båt/färja.
+- [Seaside Björkö](https://6602malle-bot.github.io/skargardsbrollop/plats/bjorko/): Restaurang i Björkö. Kommunal båt/färja.
+- [Segelmakeriet på Marstrand](https://6602malle-bot.github.io/skargardsbrollop/plats/segelmakeriet/): Festlokal i Marstrand. Kommunal båt/färja.
+- [Skärgårdsbåtarna Uddevalla](https://6602malle-bot.github.io/skargardsbrollop/plats/uddevalla-batar/): Båt & transfer i Uddevalla.
+- [Stenungsögården](https://6602malle-bot.github.io/skargardsbrollop/plats/stenungsogarden/): Festlokal i Stenungsön. Boende på plats.
+- [T/S Westkust](https://6602malle-bot.github.io/skargardsbrollop/plats/westkust/): Båt & transfer i Edshultshall. Upp till 80 gäster.
+- [Tofta Gård](https://6602malle-bot.github.io/skargardsbrollop/plats/tofta/): Festlokal i Orust. Upp till 97 gäster. Boende på plats.
+- [Vinga Event](https://6602malle-bot.github.io/skargardsbrollop/plats/vinga/): Festlokal i Vinga. Boende på plats.
+- [Väderöarnas Värdshus](https://6602malle-bot.github.io/skargardsbrollop/plats/vaderoarna/): Hotell & boende i Väderöarna. Boende på plats.
+
+## Höga Kusten
+- [Bröllop i Höga Kusten](https://6602malle-bot.github.io/skargardsbrollop/skargard/hogakusten/): Världsarv med världens högsta landhöjning, branta berg ner i havet och små fiskelägen.
+- [Hotell Höga Kusten](https://6602malle-bot.github.io/skargardsbrollop/plats/hotell-hoga-kusten/): Hotell & boende i Sandöverken. Boende på plats.
+- [Norrfällsviken Rum & Kök](https://6602malle-bot.github.io/skargardsbrollop/plats/norrfallsviken/): Hotell & boende i Norrfällsviken. Boende på plats.
+- [Sankt Petri Logen](https://6602malle-bot.github.io/skargardsbrollop/plats/sankt-petri/): Festlokal i Härnösand.
+
+## Blekinge skärgård
+- [Bröllop i Blekinge skärgård](https://6602malle-bot.github.io/skargardsbrollop/skargard/blekinge/): Lummiga öar med ek och bok, ett biosfärområde med båtturer från Karlshamn och Karlskrona.
+- [STF Tjärö](https://6602malle-bot.github.io/skargardsbrollop/plats/tjaro/): Hotell & boende i Tjärö. Boende på plats. Kommunal båt/färja.
+
+## Gotland och Fårö
+- [Bröllop i Gotland och Fårö](https://6602malle-bot.github.io/skargardsbrollop/skargard/gotland/): Kalkstensklippor, raukar, ödekyrkor och den medeltida staden Visby. Färja från Nynäshamn och Oskarshamn.
+- [Fabriken Furillen](https://6602malle-bot.github.io/skargardsbrollop/plats/furillen/): Hotell & boende i Furillen. Boende på plats. Kommunal båt/färja.
+- [Fårö kyrka](https://6602malle-bot.github.io/skargardsbrollop/plats/faro-kyrka/): Vigselplats i Fårö. Kommunal båt/färja.
+- [Visby S:ta Maria domkyrka](https://6602malle-bot.github.io/skargardsbrollop/plats/visby-domkyrka/): Vigselplats i Visby. Kommunal båt/färja.
+- [Wisby Hotel Group](https://6602malle-bot.github.io/skargardsbrollop/plats/wisby-hotel/): Hotell & boende i Visby. Boende på plats. Kommunal båt/färja.
+- [goGotland](https://6602malle-bot.github.io/skargardsbrollop/plats/gogotland/): Planering i Visby. Kommunal båt/färja.
+
+## Östgötaskärgården
+- [Bröllop i Östgötaskärgården](https://6602malle-bot.github.io/skargardsbrollop/skargard/ostergotland/): S:t Anna, Gryt och Arkösund: mjuka, gröna öar och rikt fågelliv.
+- [Skärgårdsbyn S:t Anna](https://6602malle-bot.github.io/skargardsbrollop/plats/st-anna/): Hotell & boende i Sankt Anna. Boende på plats.
