@@ -11,42 +11,90 @@
    "lat": 59.38,
    "lng": 18.55,
    "z": 8.6,
-   "desc": "Närmare 30 000 öar från Arholma i norr till Landsort i söder. Skärgårdsbåtar går från Strömkajen och Stavsnäs, och många platser når ni inom en timme från stan."
+   "desc": "Närmare 30 000 öar från Arholma i norr till Landsort i söder. Skärgårdsbåtar går från Strömkajen och Stavsnäs, och många platser når ni inom en timme från stan.",
+   "img": "pub/regions/stockholm.jpg",
+   "credit": {
+    "caption": "Landsorts fyr på Öja",
+    "author": "Arild Vågen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Landsort_lighthouse_2012b.jpg"
+   }
   },
   "vastkusten": {
    "name": "Bohuslän och Göteborgs skärgård",
    "lat": 58.15,
    "lng": 11.55,
    "z": 8.2,
-   "desc": "Kala klippor, fiskelägen och skaldjur. Göteborgs södra skärgård är bilfri och nås med färja från Saltholmen."
+   "desc": "Kala klippor, fiskelägen och skaldjur. Göteborgs södra skärgård är bilfri och nås med färja från Saltholmen.",
+   "img": "pub/regions/vastkusten.jpg",
+   "credit": {
+    "caption": "Sjöbodar i Rågårdsdal, Lysekil",
+    "author": "W.carter",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_fishing_huts_in_Rågårdsdal.jpg"
+   }
   },
   "hogakusten": {
    "name": "Höga Kusten",
    "lat": 62.85,
    "lng": 18.2,
    "z": 8.6,
-   "desc": "Världsarv med världens högsta landhöjning, branta berg ner i havet och små fiskelägen."
+   "desc": "Världsarv med världens högsta landhöjning, branta berg ner i havet och små fiskelägen.",
+   "img": "pub/regions/hogakusten.jpg",
+   "credit": {
+    "caption": "Höga Kusten-bron",
+    "author": "Glen Hodgson",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:High_Coast_Bridge.jpg"
+   }
   },
   "blekinge": {
    "name": "Blekinge skärgård",
    "lat": 56.18,
    "lng": 15.2,
    "z": 9,
-   "desc": "Lummiga öar med ek och bok, ett biosfärområde med båtturer från Karlshamn och Karlskrona."
+   "desc": "Lummiga öar med ek och bok, ett biosfärområde med båtturer från Karlshamn och Karlskrona.",
+   "img": "pub/regions/blekinge.jpg",
+   "credit": {
+    "caption": "Blekinge skärgård",
+    "author": "Annalovisa",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Archipelago_in_Blekinge_in_the_south_of_Sweden.jpg"
+   }
   },
   "gotland": {
    "name": "Gotland och Fårö",
    "lat": 57.6,
    "lng": 18.6,
    "z": 8.2,
-   "desc": "Kalkstensklippor, raukar, ödekyrkor och den medeltida staden Visby. Färja från Nynäshamn och Oskarshamn."
+   "desc": "Kalkstensklippor, raukar, ödekyrkor och den medeltida staden Visby. Färja från Nynäshamn och Oskarshamn.",
+   "img": "pub/regions/gotland.jpg",
+   "credit": {
+    "caption": "Raukar på Fårö",
+    "author": "allen watkin",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Rauks_(3881539849).jpg"
+   }
   },
   "ostergotland": {
    "name": "Östgötaskärgården",
    "lat": 58.3,
    "lng": 16.95,
    "z": 9,
-   "desc": "S:t Anna, Gryt och Arkösund: mjuka, gröna öar och rikt fågelliv."
+   "desc": "S:t Anna, Gryt och Arkösund: mjuka, gröna öar och rikt fågelliv.",
+   "img": "pub/regions/ostergotland.jpg",
+   "credit": {
+    "caption": "Sankt Anna skärgård",
+    "author": "Einarspetz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Stanna.jpg"
+   }
   }
  },
  "types": {

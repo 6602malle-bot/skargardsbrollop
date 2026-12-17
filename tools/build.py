@@ -122,8 +122,9 @@ for k, r in REG.items():
         {'@type': 'CollectionPage', 'name': t, 'url': u, 'isPartOf': {'@id': URL + '#site'}, 'about': {'@type': 'Place', 'name': r['name'], 'geo': {'@type': 'GeoCoordinates', 'latitude': r['lat'], 'longitude': r['lng']}}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': NAME, 'item': URL}, {'@type': 'ListItem', 'position': 2, 'name': r['name'], 'item': u}]},
         {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'item': place_ld(p)} for i, p in enumerate(items)]}]})
-    b = f'<div class="wrap" style="padding:40px 0"><p><a href="./">{NAME}</a></p><h1>Bröllop i {E(r["name"])}</h1><p>{E(r["desc"])}</p>{plist(items)}</div>'
-    write(f'skargard/{k}/index.html', page(head(t, d, u, j), b, base='../../', start=f'region/{k}')); urls.append((u, '0.8'))
+    cr = r.get('credit') or {}
+    b = f'<div class="wrap" style="padding:40px 0"><p><a href="./">{NAME}</a></p><h1>Bröllop i {E(r["name"])}</h1><p>{E(r["desc"])}</p>{plist(items)}' + (f'<p><small>Bild: {E(cr.get("caption"))} – foto {E(cr.get("author"))}, {E(cr.get("license"))}, <a href="{E(cr.get("source"))}">Wikimedia Commons</a></small></p>' if cr else '') + '</div>'
+    write(f'skargard/{k}/index.html', page(head(t, d, u, j, URL + r['img'] if r.get('img') else None), b, base='../../', start=f'region/{k}')); urls.append((u, '0.8'))
 
 # ---------- platser ----------
 for p in places:
