@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://6602malle-bot.github.io/skargardsbrollop/sitemap.xml

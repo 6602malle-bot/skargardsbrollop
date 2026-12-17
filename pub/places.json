@@ -1,0 +1,1177 @@
+{
+ "site": {
+  "name": "Skärgårdsbröllop",
+  "by": "Bröllopsguiden"
+ },
+ "regions": {
+  "stockholm": {
+   "name": "Stockholms skärgård",
+   "lat": 59.38,
+   "lng": 18.55,
+   "z": 8.6,
+   "desc": "Närmare 30 000 öar från Arholma i norr till Landsort i söder. Skärgårdsbåtar går från Strömkajen och Stavsnäs, och många platser når ni inom en timme från stan."
+  },
+  "vastkusten": {
+   "name": "Bohuslän och Göteborgs skärgård",
+   "lat": 58.15,
+   "lng": 11.55,
+   "z": 8.2,
+   "desc": "Kala klippor, fiskelägen och skaldjur. Göteborgs södra skärgård är bilfri och nås med färja från Saltholmen."
+  },
+  "hogakusten": {
+   "name": "Höga Kusten",
+   "lat": 62.85,
+   "lng": 18.2,
+   "z": 8.6,
+   "desc": "Världsarv med världens högsta landhöjning, branta berg ner i havet och små fiskelägen."
+  },
+  "blekinge": {
+   "name": "Blekinge skärgård",
+   "lat": 56.18,
+   "lng": 15.2,
+   "z": 9,
+   "desc": "Lummiga öar med ek och bok, ett biosfärområde med båtturer från Karlshamn och Karlskrona."
+  },
+  "gotland": {
+   "name": "Gotland och Fårö",
+   "lat": 57.6,
+   "lng": 18.6,
+   "z": 8.2,
+   "desc": "Kalkstensklippor, raukar, ödekyrkor och den medeltida staden Visby. Färja från Nynäshamn och Oskarshamn."
+  },
+  "ostergotland": {
+   "name": "Östgötaskärgården",
+   "lat": 58.3,
+   "lng": 16.95,
+   "z": 9,
+   "desc": "S:t Anna, Gryt och Arkösund: mjuka, gröna öar och rikt fågelliv."
+  }
+ },
+ "types": {
+  "lokal": "Festlokal",
+  "hotell": "Hotell & boende",
+  "restaurang": "Restaurang",
+  "bat": "Båt & transfer",
+  "vigsel": "Vigselplats",
+  "planering": "Planering",
+  "florist": "Florist"
+ },
+ "places": [
+  {
+   "id": "badholmen",
+   "name": "Badholmen – Restaurang Magasinet",
+   "type": "lokal",
+   "region": "stockholm",
+   "area": "Vaxholm",
+   "lat": 59.4048,
+   "lng": 18.3478,
+   "guests": 135,
+   "stay": false,
+   "boat": true,
+   "web": "https://www.stromma.com/",
+   "profile": "",
+   "src": "https://www.stromma.com/sv-se/stockholm/grupper-foretag/ditt-arrangemang/brollop/fest-pa-badholmen/",
+   "desc": "En liten ö strax utanför Vaxholm som hyrs för bröllop. Vigseln kan hållas utomhus och festen i Restaurang Magasinet med utsikt över sundet. Säsong maj–september.",
+   "tags": [
+    "Egen ö",
+    "Vigsel utomhus",
+    "Sommar"
+   ],
+   "published": true
+  },
+  {
+   "id": "vaxholms-kastell",
+   "name": "Vaxholms Kastell – Pansarbatteriet",
+   "type": "lokal",
+   "region": "stockholm",
+   "area": "Vaxholm",
+   "lat": 59.4022,
+   "lng": 18.3586,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "https://www.stromma.com/",
+   "profile": "",
+   "src": "https://www.stromma.com/sv-se/stockholm/grupper-foretag/ditt-arrangemang/brollop",
+   "desc": "Bröllopsmiddag under stenvalven i Pansarbatteriet på den gamla fästningen mitt i Vaxholmsfjärden.",
+   "tags": [
+    "Historisk miljö",
+    "Fästning"
+   ],
+   "published": true
+  },
+  {
+   "id": "stromma",
+   "name": "Strömma – skärgårdsbåtar",
+   "type": "bat",
+   "region": "stockholm",
+   "area": "Stockholm",
+   "lat": 59.3294,
+   "lng": 18.0757,
+   "guests": 190,
+   "stay": false,
+   "boat": true,
+   "web": "https://www.stromma.com/",
+   "profile": "",
+   "src": "https://www.stromma.com/sv-se/stockholm/grupper-foretag/ditt-arrangemang/brollop",
+   "desc": "Hyr ett sekelskiftesfartyg eller en modernare båt för fest eller transfer. Största restaurangfartyget har plats för 190 sittande gäster.",
+   "tags": [
+    "Sekelskiftesfartyg",
+    "Transfer",
+    "Året runt"
+   ],
+   "published": true
+  },
+  {
+   "id": "sandhamn",
+   "name": "Sandhamn Seglarhotell",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Sandhamn",
+   "lat": 59.288,
+   "lng": 18.911,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "https://www.sandhamn.com/",
+   "profile": "",
+   "src": "https://www.stromma.com/sv-se/stockholm/blogg/hitta-unika-annorlunda-festlokaler-i-stockholm",
+   "desc": "Seglarnas ö längst ut i skärgården. Hotellet är en klassisk samlingspunkt för fester och bröllop, och gästerna tar sig ut med båt.",
+   "tags": [
+    "Ytterskärgården",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "smadalaro",
+   "name": "Smådalarö Gård Hotell & Spa",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Dalarö",
+   "lat": 59.133,
+   "lng": 18.49,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "https://www.smadalarogard.se/",
+   "profile": "https://brollopsguiden.com/se/leverantor/smadalaro-gard-hotell-spa/",
+   "src": "https://www.smadalarogard.se/en/wedding-party/wedding/",
+   "desc": "Historisk herrgårdsmiljö vid havet söder om Dalarö, med hotell, spa och bröllop i skärgårdsbrisen.",
+   "tags": [
+    "Herrgård",
+    "Spa",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "grinda",
+   "name": "Grinda",
+   "type": "lokal",
+   "region": "stockholm",
+   "area": "Grinda",
+   "lat": 59.411,
+   "lng": 18.564,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/grinda-brollop/",
+   "src": "",
+   "desc": "Naturskön ö i mellanskärgården med värdshus, klippor och bryggor. Gästerna kommer med skärgårdsbåt.",
+   "tags": [
+    "Ö",
+    "Boende",
+    "Sommar"
+   ],
+   "published": true
+  },
+  {
+   "id": "arholma",
+   "name": "Arholma Nord Archipelago Lodge",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Arholma",
+   "lat": 59.856,
+   "lng": 19.113,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/arholma-nord-archipelago-lodge/",
+   "src": "",
+   "desc": "Lodge på Arholma i norra skärgården, längst ut mot Ålands hav.",
+   "tags": [
+    "Ytterskärgården",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "var-gard",
+   "name": "Vår Gård Saltsjöbaden",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Saltsjöbaden",
+   "lat": 59.28,
+   "lng": 18.31,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/var-gard-saltsjobaden/",
+   "src": "",
+   "desc": "Hotell och konferensgård vid vattnet i Saltsjöbaden, nära Stockholm.",
+   "tags": [
+    "Nära stan",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "hotel-j",
+   "name": "Hotel J",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Nacka Strand",
+   "lat": 59.317,
+   "lng": 18.163,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/hotel-j/",
+   "src": "",
+   "desc": "Maritimt hotell vid inloppet till Stockholm, som också nås med båt från stan.",
+   "tags": [
+    "Nära stan",
+    "Boende",
+    "Havsutsikt"
+   ],
+   "published": true
+  },
+  {
+   "id": "nynas-havsbad",
+   "name": "Nynäs Havsbad",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Nynäshamn",
+   "lat": 58.901,
+   "lng": 17.952,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/nynas-havsbad/",
+   "src": "",
+   "desc": "Klassiskt havsbad i Nynäshamn med hotell och festvåning nära havet.",
+   "tags": [
+    "Havsbad",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "lido",
+   "name": "Lidö Värdshus",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Lidö",
+   "lat": 59.782,
+   "lng": 19.09,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "https://lidovardshus.com/",
+   "profile": "https://brollopsguiden.com/se/leverantor/lido-vardshus/",
+   "src": "",
+   "desc": "Värdshus på Lidö i norra skärgården, med boende och fest i gammal herrgårdsmiljö.",
+   "tags": [
+    "Ö",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "haringe",
+   "name": "Häringe Slott",
+   "type": "lokal",
+   "region": "stockholm",
+   "area": "Västerhaninge",
+   "lat": 59.082,
+   "lng": 18.105,
+   "guests": 140,
+   "stay": true,
+   "boat": false,
+   "web": "https://www.haringeslott.se/",
+   "profile": "",
+   "src": "https://www.haringeslott.se/en/brollop",
+   "desc": "Slott vid havet en dryg halvtimme söder om Stockholm. Bröllop för upp till 140 gäster, med middag i slottets matsal eller Kreugerflygeln.",
+   "tags": [
+    "Slott",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "fagelbro",
+   "name": "Fågelbro Säteri",
+   "type": "lokal",
+   "region": "stockholm",
+   "area": "Värmdö",
+   "lat": 59.29,
+   "lng": 18.55,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/fagelbro-sateri/",
+   "src": "",
+   "desc": "Säteri på Värmdö i Stockholms skärgård, med fest och boende på gården.",
+   "tags": [
+    "Herrgård",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "fredriksborg",
+   "name": "Fredriksborg Hotell",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Värmdö",
+   "lat": 59.37,
+   "lng": 18.445,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/fredriksborg-hotell/",
+   "src": "",
+   "desc": "Hotell vid den gamla fästningen vid Oxdjupet, på vägen ut mot Värmdö och Djurö.",
+   "tags": [
+    "Fästning",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "elfvik",
+   "name": "Elfviks Herrgård",
+   "type": "lokal",
+   "region": "stockholm",
+   "area": "Lidingö",
+   "lat": 59.37,
+   "lng": 18.22,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "https://elfviksherrgard.se/",
+   "profile": "https://brollopsguiden.com/se/leverantor/elfviks-herrgard/",
+   "src": "",
+   "desc": "Herrgård vid vattnet på östra Lidingö, med festlokal och boende.",
+   "tags": [
+    "Herrgård",
+    "Nära stan"
+   ],
+   "published": true
+  },
+  {
+   "id": "nyckelviken",
+   "name": "Nyckelvikens Herrgård",
+   "type": "lokal",
+   "region": "stockholm",
+   "area": "Nacka",
+   "lat": 59.325,
+   "lng": 18.23,
+   "guests": null,
+   "stay": false,
+   "boat": false,
+   "web": "https://nyckelvikensherrgard.se/",
+   "profile": "https://brollopsguiden.com/se/leverantor/nyckelvikens-herrgard/",
+   "src": "",
+   "desc": "Herrgård i naturreservat i Nacka, nära vattnet och nära stan.",
+   "tags": [
+    "Herrgård",
+    "Nära stan"
+   ],
+   "published": true
+  },
+  {
+   "id": "engsholm",
+   "name": "Engsholms Slott",
+   "type": "lokal",
+   "region": "stockholm",
+   "area": "Mörkö",
+   "lat": 59.03,
+   "lng": 17.61,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/engsholms-slott/",
+   "src": "",
+   "desc": "Slott på Mörkö vid Himmerfjärden, i Södertäljes skärgård.",
+   "tags": [
+    "Slott",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "bomans",
+   "name": "Bomans Hotell i Trosa",
+   "type": "hotell",
+   "region": "stockholm",
+   "area": "Trosa",
+   "lat": 58.895,
+   "lng": 17.552,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "https://bomans.se/",
+   "profile": "https://brollopsguiden.com/se/leverantor/bomans-hotell-i-trosa/",
+   "src": "",
+   "desc": "Hotell vid ån i Trosa, porten till Trosa skärgård.",
+   "tags": [
+    "Småstad",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "stockholms-strom",
+   "name": "Rederi Stockholms Ström",
+   "type": "bat",
+   "region": "stockholm",
+   "area": "Stockholm",
+   "lat": 59.324,
+   "lng": 18.076,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/rederi-stockholms-strom/",
+   "src": "",
+   "desc": "Rederi med fartyg för fest och transport i Stockholms skärgård.",
+   "tags": [
+    "Transfer"
+   ],
+   "published": true
+  },
+  {
+   "id": "borgila",
+   "name": "M/S Borgila",
+   "type": "bat",
+   "region": "stockholm",
+   "area": "Stockholm",
+   "lat": 59.322,
+   "lng": 18.08,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "https://borgila.com/",
+   "profile": "https://brollopsguiden.com/se/leverantor/m-s-borgila/",
+   "src": "",
+   "desc": "Fartyg som hyrs för bröllopsfest och kryssning i skärgården.",
+   "tags": [
+    "Fest ombord"
+   ],
+   "published": true
+  },
+  {
+   "id": "charm-charter",
+   "name": "Charm Charter",
+   "type": "bat",
+   "region": "stockholm",
+   "area": "Stockholm",
+   "lat": 59.33,
+   "lng": 18.09,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "https://charmcharter.se/",
+   "profile": "https://brollopsguiden.com/se/leverantor/charm-charter/",
+   "src": "",
+   "desc": "Båtcharter för bröllop och fest i Stockholms skärgård.",
+   "tags": [
+    "Charter"
+   ],
+   "published": true
+  },
+  {
+   "id": "tofta",
+   "name": "Tofta Gård",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Orust",
+   "lat": 58.178,
+   "lng": 11.417,
+   "guests": 97,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/tofta-gard/",
+   "src": "https://www.vastsverige.com/orust/produkter/tofta-gard-event-boende/",
+   "desc": "Gård från 1777 på västra Orust, ett stenkast från havet. Hela gården hyrs i två dagar för upp till 97 gäster, med boende på plats.",
+   "tags": [
+    "Gård",
+    "Boende",
+    "Hela helgen"
+   ],
+   "published": true
+  },
+  {
+   "id": "lotshotellet",
+   "name": "Lotshotellet Käringön",
+   "type": "hotell",
+   "region": "vastkusten",
+   "area": "Käringön",
+   "lat": 58.113,
+   "lng": 11.37,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/orust/brollopsportal/lokaler/",
+   "desc": "Litet hotell i hamnen på Käringön för ett mindre bröllop. Alla rum har havsutsikt, och bastu och badbrygga finns utanför dörren.",
+   "tags": [
+    "Litet bröllop",
+    "Ö",
+    "Bastu"
+   ],
+   "published": true
+  },
+  {
+   "id": "strana",
+   "name": "Hotel Strana",
+   "type": "hotell",
+   "region": "vastkusten",
+   "area": "Hälleviksstrand",
+   "lat": 58.129,
+   "lng": 11.44,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/orust/brollopsportal/lokaler/",
+   "desc": "Modernt havshotell i fiskeläget Hälleviksstrand på Orust, med god lokal mat, spa och bastuflotte.",
+   "tags": [
+    "Spa",
+    "Boende",
+    "Havsutsikt"
+   ],
+   "published": true
+  },
+  {
+   "id": "bryggvingen",
+   "name": "Bryggvingen",
+   "type": "restaurang",
+   "region": "vastkusten",
+   "area": "Lyr",
+   "lat": 58.056,
+   "lng": 11.615,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/orust/brollopsportal/lokaler/",
+   "desc": "Skärgårdskrog på ön Lyr där bröllopsmiddagen bygger på nyfångad fisk och skaldjur. Gästerna kommer med vägfärja eller egen båt.",
+   "tags": [
+    "Skaldjur",
+    "Ö"
+   ],
+   "published": true
+  },
+  {
+   "id": "westkust",
+   "name": "T/S Westkust",
+   "type": "bat",
+   "region": "vastkusten",
+   "area": "Edshultshall",
+   "lat": 58.04,
+   "lng": 11.523,
+   "guests": 80,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/orust/brollopsportal/lokaler/",
+   "desc": "Orusts skolskepp, där upp till 80 gäster kan samlas för vigsel, middag och fest ute bland öarna.",
+   "tags": [
+    "Vigsel ombord",
+    "Fest ombord"
+   ],
+   "published": true
+  },
+  {
+   "id": "gullmarsstrand",
+   "name": "Gullmarsstrand Hotell & Konferens",
+   "type": "hotell",
+   "region": "vastkusten",
+   "area": "Fiskebäckskil",
+   "lat": 58.247,
+   "lng": 11.461,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://app.bridebook.com/se-en/wedding-venues/gullmarsstrand-hotell-konferens-fiskeb-ckskil-v-stra-g-taland-seA0Y19wYn",
+   "desc": "Hotell vid Gullmarsfjorden i Fiskebäckskil med havsutsikt, spa och egen restaurang.",
+   "tags": [
+    "Spa",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "hampholmen",
+   "name": "Hampholmens Magasin",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Smögen",
+   "lat": 58.357,
+   "lng": 11.223,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/hampholmen/",
+   "src": "https://www.vastsverige.com/sotenas/produkter/mojligheternas-magasin/?site=5",
+   "desc": "Privat festplats i ett gammalt magasin på en liten ö nära Smögen. Kan kombineras med skaldjurssafari och badtunna.",
+   "tags": [
+    "Egen ö",
+    "Skaldjur"
+   ],
+   "published": true
+  },
+  {
+   "id": "grebys",
+   "name": "Grebys",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Grebbestad",
+   "lat": 58.693,
+   "lng": 11.256,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/tanum/brollopsportal/helhetslosningar/",
+   "desc": "Helhetspaket i Grebbestad med vigsellokal, fest, boende och transporter. Vigsel kan ske ombord eller på en klippa i skärgården.",
+   "tags": [
+    "Helhetspaket",
+    "Vigsel till havs"
+   ],
+   "published": true
+  },
+  {
+   "id": "vaderoarna",
+   "name": "Väderöarnas Värdshus",
+   "type": "hotell",
+   "region": "vastkusten",
+   "area": "Väderöarna",
+   "lat": 58.576,
+   "lng": 11.07,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/tanum/produkter/vaderoarnas-vardshus-konferens/",
+   "desc": "Värdshus i gamla lotsbostäder långt ut i havet utanför Fjällbacka.",
+   "tags": [
+    "Ytterskärgården",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "bjorholmen",
+   "name": "Björholmen Hotell & Restaurang",
+   "type": "hotell",
+   "region": "vastkusten",
+   "area": "Tjörn",
+   "lat": 58.048,
+   "lng": 11.61,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/sodrabohuslan/produkter/bjorholmen-hotell-o-restaurang/",
+   "desc": "Hotell och restaurang vid klipporna på norra Tjörn, mellan Kyrkesund och Mollösund.",
+   "tags": [
+    "Klippor",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "carlsten",
+   "name": "Carlstens Fästning",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Marstrand",
+   "lat": 57.888,
+   "lng": 11.583,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/carlstens-fastning/",
+   "src": "",
+   "desc": "Fästningen som tronar över Marstrand, med festlokaler i historisk miljö.",
+   "tags": [
+    "Fästning",
+    "Historisk miljö"
+   ],
+   "published": true
+  },
+  {
+   "id": "segelmakeriet",
+   "name": "Segelmakeriet på Marstrand",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Marstrand",
+   "lat": 57.886,
+   "lng": 11.59,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/segelmakeriet-pa-marstrand/",
+   "src": "",
+   "desc": "Festlokal i ett gammalt segelmakeri i hamnen på Marstrand.",
+   "tags": [
+    "Hamnmiljö"
+   ],
+   "published": true
+  },
+  {
+   "id": "styrso",
+   "name": "Kusthotellet Styrsö",
+   "type": "hotell",
+   "region": "vastkusten",
+   "area": "Styrsö",
+   "lat": 57.615,
+   "lng": 11.782,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/foretag/goteborg/kusthotellet-styrso/",
+   "desc": "Hotell på bilfria Styrsö i Göteborgs södra skärgård, med spa och lokala smaker.",
+   "tags": [
+    "Bilfri ö",
+    "Spa",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "vinga",
+   "name": "Vinga Event",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Vinga",
+   "lat": 57.632,
+   "lng": 11.604,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/foretag/goteborg/vinga-event/",
+   "desc": "Göteborgs västligaste ö. Verksamheten ligger i Fyrfolkets by där fyrpersonalen bodde.",
+   "tags": [
+    "Fyrö",
+    "Ytterskärgården"
+   ],
+   "published": true
+  },
+  {
+   "id": "bjorko",
+   "name": "Seaside Björkö",
+   "type": "restaurang",
+   "region": "vastkusten",
+   "area": "Björkö",
+   "lat": 57.728,
+   "lng": 11.675,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.vastsverige.com/visitockero/produkter/seaside-bjorko/",
+   "desc": "Festlokal med egen brygga och havsutsikt i Göteborgs norra skärgård.",
+   "tags": [
+    "Brygga",
+    "Skaldjur"
+   ],
+   "published": true
+  },
+  {
+   "id": "kyrkor-gbg",
+   "name": "Kyrkorna i Göteborgs södra skärgård",
+   "type": "vigsel",
+   "region": "vastkusten",
+   "area": "Styrsö, Donsö, Brännö, Vrångö",
+   "lat": 57.619,
+   "lng": 11.773,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://www.svenskakyrkan.se/vastra-frolunda-pastorat/skargardsbrollop",
+   "desc": "Svenska kyrkan har kyrkobyggnader på sex öar: Styrsö, Donsö, Brännö, Vrångö, Asperö och Köpstadsö. Vigsel utomhus går också att ordna.",
+   "tags": [
+    "Kyrkvigsel",
+    "Ö"
+   ],
+   "published": true
+  },
+  {
+   "id": "hovas",
+   "name": "Hovås Kallbadhus",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Göteborg",
+   "lat": 57.615,
+   "lng": 11.93,
+   "guests": null,
+   "stay": false,
+   "boat": false,
+   "web": "https://hovaskallbadhus.se/",
+   "profile": "https://brollopsguiden.com/se/leverantor/hovas-kallbadhus/",
+   "src": "",
+   "desc": "Kallbadhus på pålar i havet söder om Göteborg.",
+   "tags": [
+    "Kallbadhus",
+    "Havet runt om"
+   ],
+   "published": true
+  },
+  {
+   "id": "gottskar",
+   "name": "Gottskär Hotell",
+   "type": "hotell",
+   "region": "vastkusten",
+   "area": "Onsala",
+   "lat": 57.385,
+   "lng": 11.961,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/gottskar-hotell/",
+   "src": "",
+   "desc": "Hotell vid havet på Onsalahalvön söder om Göteborg.",
+   "tags": [
+    "Boende",
+    "Havsutsikt"
+   ],
+   "published": true
+  },
+  {
+   "id": "stenungsogarden",
+   "name": "Stenungsögården",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Stenungsön",
+   "lat": 58.06,
+   "lng": 11.817,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "https://stenungsogarden.se/",
+   "profile": "https://brollopsguiden.com/se/leverantor/stenungsogarden/",
+   "src": "",
+   "desc": "Gård på Stenungsön med fest och boende vid vattnet.",
+   "tags": [
+    "Gård",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "gustafsberg",
+   "name": "Gustafsbergs",
+   "type": "lokal",
+   "region": "vastkusten",
+   "area": "Uddevalla",
+   "lat": 58.336,
+   "lng": 11.907,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/gustafsbergs/",
+   "src": "",
+   "desc": "Sveriges äldsta badort vid Byfjorden i Uddevalla, med fest och boende.",
+   "tags": [
+    "Badort",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "uddevalla-batar",
+   "name": "Skärgårdsbåtarna Uddevalla",
+   "type": "bat",
+   "region": "vastkusten",
+   "area": "Uddevalla",
+   "lat": 58.348,
+   "lng": 11.933,
+   "guests": null,
+   "stay": false,
+   "boat": true,
+   "web": "",
+   "profile": "",
+   "src": "https://vastsverige.vgregion.se/en/uddevalla-eng/produkter/skargardsbatarna/",
+   "desc": "Hundraåriga skärgårdsbåtar som tar brudpar och gäster ut i Bohusläns fjordar.",
+   "tags": [
+    "Sekelskiftesfartyg",
+    "Transfer"
+   ],
+   "published": true
+  },
+  {
+   "id": "hotell-hoga-kusten",
+   "name": "Hotell Höga Kusten",
+   "type": "hotell",
+   "region": "hogakusten",
+   "area": "Sandöverken",
+   "lat": 62.796,
+   "lng": 17.94,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://bridebook.com/se-en/wedding-venues/hotell-h-ga-kusten-sand-verken-v-sternorrland-seqnXkn68x",
+   "desc": "Hotell med utsikt över Höga Kusten-bron och Ångermanälven, med spa och plats för fest utomhus.",
+   "tags": [
+    "Utsikt",
+    "Spa",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "norrfallsviken",
+   "name": "Norrfällsviken Rum & Kök",
+   "type": "hotell",
+   "region": "hogakusten",
+   "area": "Norrfällsviken",
+   "lat": 63.007,
+   "lng": 18.528,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://www.hogakusten.com/de/norrfallsviken-rum-kok-konferens",
+   "desc": "Det lilla hotellet längst ut i skärgården mitt i Höga Kusten, med restaurang och boende.",
+   "tags": [
+    "Fiskeläge",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "sankt-petri",
+   "name": "Sankt Petri Logen",
+   "type": "lokal",
+   "region": "hogakusten",
+   "area": "Härnösand",
+   "lat": 62.632,
+   "lng": 17.94,
+   "guests": null,
+   "stay": false,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/sankt-petri-logen-brollopslokal-harnosand/",
+   "src": "",
+   "desc": "Bröllopslokal i Härnösand, porten till Höga Kusten.",
+   "tags": [
+    "Festsal"
+   ],
+   "published": true
+  },
+  {
+   "id": "blomsterladan",
+   "name": "Blomsterladan Härnösand",
+   "type": "florist",
+   "region": "hogakusten",
+   "area": "Härnösand",
+   "lat": 62.633,
+   "lng": 17.938,
+   "guests": null,
+   "stay": false,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/blomsterladan-harnosand/",
+   "src": "",
+   "desc": "Florist i Härnösand för brudbukett och dukning.",
+   "tags": [
+    "Blommor"
+   ],
+   "published": true
+  },
+  {
+   "id": "tjaro",
+   "name": "STF Tjärö",
+   "type": "hotell",
+   "region": "blekinge",
+   "area": "Tjärö",
+   "lat": 56.1711,
+   "lng": 15.0494,
+   "guests": null,
+   "stay": true,
+   "boat": true,
+   "web": "https://www.tjaro.com/",
+   "profile": "",
+   "src": "https://www.visitblekinge.se/en/tjaro-summer-dream-island",
+   "desc": "Naturreservat och ö mitt i Blekinge skärgård, med boende i röda stugor från 1800-talet och restaurang vid bryggan. Öppet april–september.",
+   "tags": [
+    "Ö",
+    "Boende",
+    "Sommar"
+   ],
+   "published": true
+  },
+  {
+   "id": "furillen",
+   "name": "Fabriken Furillen",
+   "type": "hotell",
+   "region": "gotland",
+   "area": "Furillen",
+   "lat": 57.773,
+   "lng": 18.92,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://www.bartsboekje.com/en/hotel-fabriken-furillen-zweden/",
+   "desc": "Hotell i ett före detta kalkbrott på en halvö på norra Gotland. Rå industrimiljö, hav och kalksten.",
+   "tags": [
+    "Design",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "faro-kyrka",
+   "name": "Fårö kyrka",
+   "type": "vigsel",
+   "region": "gotland",
+   "area": "Fårö",
+   "lat": 57.923,
+   "lng": 19.129,
+   "guests": null,
+   "stay": false,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://junebugweddings.com/wedding-blog/intimate-island-wedding-sweden/",
+   "desc": "Vit kyrka på Fårö, populär för vigslar med efterföljande fest vid havet.",
+   "tags": [
+    "Kyrkvigsel"
+   ],
+   "published": true
+  },
+  {
+   "id": "visby-domkyrka",
+   "name": "Visby S:ta Maria domkyrka",
+   "type": "vigsel",
+   "region": "gotland",
+   "area": "Visby",
+   "lat": 57.641,
+   "lng": 18.297,
+   "guests": null,
+   "stay": false,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://www.svenskakyrkan.se/visby/brollop",
+   "desc": "Domkyrkan mitt i Visby innerstad. Vigslar på lördagar.",
+   "tags": [
+    "Kyrkvigsel",
+    "Världsarv"
+   ],
+   "published": true
+  },
+  {
+   "id": "wisby-hotel",
+   "name": "Wisby Hotel Group",
+   "type": "hotell",
+   "region": "gotland",
+   "area": "Visby",
+   "lat": 57.639,
+   "lng": 18.292,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/wisby-hotel-group/",
+   "src": "",
+   "desc": "Hotell innanför ringmuren i Visby för bröllopsgäster och fest.",
+   "tags": [
+    "Innanför muren",
+    "Boende"
+   ],
+   "published": true
+  },
+  {
+   "id": "gogotland",
+   "name": "goGotland",
+   "type": "planering",
+   "region": "gotland",
+   "area": "Visby",
+   "lat": 57.637,
+   "lng": 18.288,
+   "guests": null,
+   "stay": false,
+   "boat": false,
+   "web": "",
+   "profile": "https://brollopsguiden.com/se/leverantor/gogotland-brollop-gotland/",
+   "src": "",
+   "desc": "Hjälp att planera bröllop på Gotland, från resa till boende.",
+   "tags": [
+    "Planering"
+   ],
+   "published": true
+  },
+  {
+   "id": "st-anna",
+   "name": "Skärgårdsbyn S:t Anna",
+   "type": "hotell",
+   "region": "ostergotland",
+   "area": "Sankt Anna",
+   "lat": 58.358,
+   "lng": 16.842,
+   "guests": null,
+   "stay": true,
+   "boat": false,
+   "web": "",
+   "profile": "",
+   "src": "https://swedenherald.com/travel/ostergotland/skargardsbyn",
+   "desc": "Stugor och hotellrum vid havet i S:t Anna skärgård, med bistro vid vattnet. Öppet året runt.",
+   "tags": [
+    "Stugor",
+    "Boende"
+   ],
+   "published": true
+  }
+ ]
+}
