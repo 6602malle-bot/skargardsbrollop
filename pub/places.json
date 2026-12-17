@@ -1033,27 +1033,6 @@
    "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/06/17500796819658.jpeg"
   },
   {
-   "id": "blomsterladan",
-   "name": "Blomsterladan Härnösand",
-   "type": "florist",
-   "region": "hogakusten",
-   "area": "Härnösand",
-   "lat": 62.633,
-   "lng": 17.938,
-   "guests": null,
-   "stay": false,
-   "boat": false,
-   "web": "",
-   "profile": "https://brollopsguiden.com/se/leverantor/blomsterladan-harnosand/",
-   "src": "",
-   "desc": "Florist i Härnösand för brudbukett och dukning.",
-   "tags": [
-    "Blommor"
-   ],
-   "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/03/17423944609136-scaled.jpg"
-  },
-  {
    "id": "tjaro",
    "name": "STF Tjärö",
    "type": "hotell",
