@@ -3,7 +3,13 @@
   "name": "Skärgårdsbröllop",
   "by": "Bröllopsguiden",
   "heroPos": "center",
-  "heroUrl": ""
+  "heroUrl": "",
+  "goatcounter": "",
+  "cartoKey": "cb1_5rnr_1_7b6cfabb0ad3a045279e16b4",
+  "trackingHead": "",
+  "trackingBody": "",
+  "trackingConsent": true,
+  "mapWidth": 40
  },
  "regions": {
   "stockholm": {

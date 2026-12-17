@@ -89,7 +89,7 @@ select.chip:hover{background-color:#f5f4f1;color:#000}
 .listhead .muted{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 24px}
 .mapcol{position:sticky;top:calc(var(--hdr) + var(--fh));height:calc(100vh - var(--hdr) - var(--fh));border-left:1px solid var(--line)}
-@media(max-width:960px){
+@media(max-width:760px){
   .explore{grid-template-columns:1fr}
   .list{padding:20px 16px 90px}
   .mapcol{position:fixed;inset:calc(var(--hdr) + var(--fh)) 0 0 0;height:auto;z-index:30;border:0;display:none}
@@ -98,7 +98,7 @@ select.chip:hover{background-color:#f5f4f1;color:#000}
   body.showmap .hero,body.showmap section.block,body.showmap footer,body.showmap .top-strip{display:none}
 }
 .togglemap{display:none}
-@media(max-width:960px){.togglemap{display:flex;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#000;color:#fff;border:0;padding:15px 26px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.3);gap:8px;align-items:center}}
+@media(max-width:760px){.togglemap{display:flex;position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#000;color:#fff;border:0;padding:15px 26px;font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.3);gap:8px;align-items:center}}
 /* Kort */
 .card{background:#fff;display:flex;flex-direction:column;position:relative;outline:none}
 .card .pic{aspect-ratio:4/3;position:relative;overflow:hidden;cursor:pointer;background:var(--sand)}
@@ -148,7 +148,7 @@ select.chip:hover{background-color:#f5f4f1;color:#000}
 .pop:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
 .attrib{position:absolute;right:8px;bottom:6px;font-size:10px;color:rgba(0,0,0,.5);z-index:5}
 .compass{position:absolute;right:20px;bottom:30px;width:56px;height:56px;opacity:.7;pointer-events:none}
-@media(max-width:960px){.compass{display:none}}
+@media(max-width:760px){.compass{display:none}}
 /* Block */
 section.block{padding:clamp(56px,8vw,100px) 0;border-top:1px solid var(--line)}
 section.block h2{font-size:clamp(34px,4.5vw,56px);margin:10px 0 10px;text-align:center}
@@ -530,7 +530,7 @@ function render() {
 }
 function showRegionMap() {
   // Skärgård vald: visa kartan. På mobil öppnas kartvyn, på dator skrollar sidan så att kartan fyller skärmen.
-  if (matchMedia('(max-width:960px)').matches) { document.body.classList.add('showmap'); window.scrollTo({top: 0}); update();
+  if (matchMedia('(max-width:760px)').matches) { document.body.classList.add('showmap'); window.scrollTo({top: 0}); update();
     setTimeout(() => { if (S.map instanceof LeafletMap) S.map.m.invalidateSize(); S.map?.draw?.(); fitRegion(false); }, 40); return; }
   requestAnimationFrame(() => { scrollToExplore(); fitRegion(); });
 }
@@ -653,7 +653,7 @@ document.addEventListener('click', e => {
   const fav = e.target.closest('[data-fav]'); if (fav) { e.preventDefault(); e.stopPropagation(); toggleFav(fav.dataset.fav); S.map?.draw?.(); return; }
   const o = e.target.closest('[data-open]'); if (o) { location.hash = 'plats/' + encodeURIComponent(o.dataset.open); return; }
   const m = e.target.closest('[data-onmap]'); if (m) { const p = S.places.find(x => x.id === m.dataset.onmap); if (!p) return;
-    if (matchMedia('(max-width:960px)').matches) { document.body.classList.add('showmap'); window.scrollTo({top: 0}); update(); }
+    if (matchMedia('(max-width:760px)').matches) { document.body.classList.add('showmap'); window.scrollTo({top: 0}); update(); }
     S.hl = p.id; S.map.ready.then(() => { S.map.focus(p.lat, p.lng); setTimeout(() => S.map.openPop(p.id), 480); }); return; }
   if (e.target.closest('[data-act="closepop"]')) { S.map?.closePop(); S.hl = null; return; }
   if (e.target.closest('#togglemap')) { document.body.classList.toggle('showmap'); window.scrollTo({top: 0}); update(); setTimeout(() => { if (S.map instanceof LeafletMap) S.map.m.invalidateSize(); fitRegion(false); }, 30); return; }

@@ -30,7 +30,7 @@ for d in db.get('places', []):
         gal = []
         for n, g in enumerate(x.get('gallery') or []):
             key = g.get('asset') or g.get('img')
-            if key and save_img(key, f'img/{i}-{n + 2}.jpg'): gal.append({'src': f'pub/img/{i}-{n + 2}.jpg'})
+            if key and (save_img(key, f'img/{i}-{n + 2}.jpg') or os.path.isfile(os.path.join(ROOT, 'pub', 'img', f'{i}-{n + 2}.jpg'))): gal.append({'src': f'pub/img/{i}-{n + 2}.jpg'})
             elif str(g.get('src', '')).startswith('pub/'): gal.append({'src': g['src']})
         new['gallery'] = gal
     if i not in by: added += 1
