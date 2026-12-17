@@ -38,7 +38,7 @@ for d in db.get('places', []):
     by[i] = new
 site = db.get('site') or {}
 st = pub.setdefault('site', {})
-for k in ('heroPos', 'heroUrl', 'goatcounter', 'cartoKey', 'trackingHead', 'trackingBody', 'trackingConsent'):
+for k in ('heroPos', 'heroUrl', 'goatcounter', 'cartoKey', 'trackingHead', 'trackingBody', 'trackingConsent', 'mapWidth'):
     if k in site: st[k] = site[k]
 if site.get('heroAsset') and save_img(site['heroAsset'], 'hero.jpg'): st['heroSrc'] = 'pub/hero.jpg'
 elif 'heroImg' in site:
