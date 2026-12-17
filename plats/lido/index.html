@@ -92,8 +92,13 @@ nav .hide-l{display:none}
 .btn[disabled]{opacity:.45;cursor:default}
 /* Filter */
 .filters{position:sticky;top:var(--hdr);z-index:40;background:#fff;border-bottom:1px solid var(--line)}
-.filters .wrap{display:flex;gap:8px;align-items:center;height:var(--fh);overflow-x:auto;scrollbar-width:none}
-.filters .wrap::-webkit-scrollbar{display:none}
+.filters .fbar{display:flex;gap:10px;align-items:center;height:var(--fh)}
+.filters .fbar>select{flex:none}
+.chipbox{position:relative;flex:1;min-width:0;height:100%;display:flex;align-items:center}
+.chips{display:flex;gap:8px;align-items:center;height:100%;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.g-in{display:none}
+@media(max-width:720px){.g-out{display:none}.g-in{display:inline-block}.filters .fbar>select#f-region{max-width:46vw}}
 .chip{flex:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:10px 14px;border-radius:0;white-space:nowrap}
 .chip:hover,.chip.on{background:#000;color:#fff}
 .chip .dot,.badge .dot,.legend{display:none}
@@ -290,13 +295,13 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
 .filters{position:sticky}
 .fscroll{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:36px;height:36px;border-radius:50%;border:1px solid #000;background:#fff;font-size:20px;line-height:1;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .fscroll:hover{background:#000;color:#fff}
-.fscroll.prev{left:8px}.fscroll.next{right:8px}
-.filters.fl:before,.filters.fr:after{content:"";position:absolute;top:0;bottom:0;width:64px;z-index:2;pointer-events:none}
-.filters.fl:before{left:0;background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,0))}
-.filters.fr:after{right:0;background:linear-gradient(270deg,#fff 40%,rgba(255,255,255,0))}
-.filters .wrap{cursor:grab;user-select:none;-webkit-user-select:none}
-.filters .wrap.dragging{cursor:grabbing}
-.filters .wrap.dragging .chip{pointer-events:none}
+.fscroll.prev{left:2px}.fscroll.next{right:2px}
+.chipbox.fl:before,.chipbox.fr:after{content:"";position:absolute;top:0;bottom:0;width:64px;z-index:2;pointer-events:none}
+.chipbox.fl:before{left:0;background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,0))}
+.chipbox.fr:after{right:0;background:linear-gradient(270deg,#fff 40%,rgba(255,255,255,0))}
+.chips{cursor:grab;user-select:none;-webkit-user-select:none}
+.chips.dragging{cursor:grabbing}
+.chips.dragging .chip{pointer-events:none}
 @media(hover:none){.fscroll{display:none}}
 </style>
 </head>
@@ -568,9 +573,9 @@ function viewHome(mode) {
     <form class="searchbar" id="searchform" role="search"><label class="sr" for="q">Sök</label><input id="q" type="search" placeholder="Sök ö, ort eller lokal – t.ex. Käringön, Vaxholm, båt" value="${esc(S.f.q)}" autocomplete="off"><button class="btn pri">Sök</button></form>
     <div class="stats"><div><b>${all.length}</b>platser</div><div><b>${nReg}</b>skärgårdar</div><div><b>${nProf}</b>med profil på Bröllopsguiden</div></div>
   </div></section>`}
-  <div class="filters" id="filters"><button class="fscroll prev" type="button" data-fs="-1" aria-label="Visa föregående filter" hidden>‹</button><button class="fscroll next" type="button" data-fs="1" aria-label="Visa fler filter" hidden>›</button><div class="wrap">
+  <div class="filters" id="filters"><div class="wrap fbar">
     <select class="chip" id="f-region" aria-label="Skärgård"><option value="">Alla skärgårdar</option>${Object.entries(S.regions).map(([k, r]) => `<option value="${esc(k)}"${S.f.region === k ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select>
-    <span class="sep"></span>
+    <div class="chipbox"><button class="fscroll prev" type="button" data-fs="-1" aria-label="Visa föregående filter" hidden>‹</button><button class="fscroll next" type="button" data-fs="1" aria-label="Visa fler filter" hidden>›</button><div class="chips">
     <button class="chip${!S.f.type ? ' on' : ''}" data-type="">Alla</button>
     ${typesInUse().map(t => `<button class="chip${S.f.type === t ? ' on' : ''}" data-type="${esc(t)}"><span class="dot" style="background:${TYPE_COLOR[t] || '#b98a4e'}"></span>${esc(typeName(t))}</button>`).join('')}
     <span class="sep"></span>
@@ -578,7 +583,9 @@ function viewHome(mode) {
     <button class="chip${S.f.boat ? ' on' : ''}" data-tog="boat">Nås med båt</button>
     <button class="chip${S.f.pt ? ' on' : ''}" data-tog="pt" title="Kollektivtrafik: kommunal båt eller avgiftsfri vägfärja">Kommunal båt/färja</button>
     ${visible().some(p => p.premium) ? `<button class="chip${S.f.premium ? ' on' : ''}" data-tog="premium">★ Premium</button>` : ''}
-    <select class="chip" id="f-guests" aria-label="Antal gäster"><option value="0">Alla storlekar</option>${[50, 80, 100, 130].map(n => `<option value="${n}"${S.f.guests === n ? ' selected' : ''}>Minst ${n} gäster</option>`).join('')}</select>
+    <select class="chip g-in" data-guests aria-label="Antal gäster"><option value="0">Alla storlekar</option>${[50, 80, 100, 130].map(n => `<option value="${n}"${S.f.guests === n ? ' selected' : ''}>Minst ${n} gäster</option>`).join('')}</select>
+    </div></div>
+    <select class="chip g-out" id="f-guests" data-guests aria-label="Antal gäster"><option value="0">Alla storlekar</option>${[50, 80, 100, 130].map(n => `<option value="${n}"${S.f.guests === n ? ' selected' : ''}>Minst ${n} gäster</option>`).join('')}</select>
   </div></div>
   <div class="explore" id="explore">
     <div class="list"><div class="listhead"><h2 id="lh"></h2><span class="muted" id="lc"></span></div><div class="cards" id="cards"></div></div>
@@ -604,7 +611,7 @@ function viewHome(mode) {
 function typesInUse() { const order = Object.keys(TYPE_DEFAULT); return [...new Set(visible().map(p => p.type))].sort((a, b) => order.indexOf(a) - order.indexOf(b)); }
 /* Filterraden: pilar, mushjul och dra med musen när chipsen inte får plats */
 function bindChipScroll() {
-  const box = $('#filters'), row = $('#filters .wrap'); if (!box || !row) return;
+  const box = $('#filters .chipbox'), row = $('#filters .chips'); if (!box || !row) return;
   const upd = () => { const max = row.scrollWidth - row.clientWidth - 2;
     $('.fscroll.prev', box).hidden = row.scrollLeft <= 2; $('.fscroll.next', box).hidden = row.scrollLeft >= max;
     box.classList.toggle('fl', row.scrollLeft > 2); box.classList.toggle('fr', row.scrollLeft < max); };
@@ -621,7 +628,7 @@ function bindHome() {
   $('#searchform')?.addEventListener('submit', e => { e.preventDefault(); scrollToExplore(); });
   $('#q')?.addEventListener('input', e => { S.f.q = e.target.value; update(); });
   $('#f-region').addEventListener('change', e => { S.f.region = e.target.value; history.replaceState(null, '', e.target.value ? '#region/' + e.target.value : '#utforska'); update(); fitRegion(); });
-  $('#f-guests').addEventListener('change', e => { S.f.guests = +e.target.value; update(); });
+  $$('[data-guests]').forEach(sel => sel.addEventListener('change', e => { S.f.guests = +e.target.value; $$('[data-guests]').forEach(x => { x.value = e.target.value; }); update(); }));
   bindChipScroll();
   $('#filters').addEventListener('click', e => { const t = e.target.closest('[data-type]'); if (t) { S.f.type = t.dataset.type; $$('[data-type]').forEach(b => b.classList.toggle('on', b === t)); update(); fitRegion(); }
     const g = e.target.closest('[data-tog]'); if (g) { S.f[g.dataset.tog] = !S.f[g.dataset.tog]; g.classList.toggle('on', S.f[g.dataset.tog]); update(); } });
