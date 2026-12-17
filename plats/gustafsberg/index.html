@@ -259,6 +259,12 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
 .hero.img .btn{background:#fff;color:#000;border-color:#fff}
 .hero.img .btn:hover{background:transparent;color:#fff}
 @media(max-width:720px){.heroadm{grid-template-columns:1fr!important}}
+.badge.prem{top:auto;bottom:14px;background:#fff;color:#000}
+.prem-tag{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:#000;color:#fff;padding:6px 9px;margin-bottom:6px}
+.cards{container-type:inline-size}
+.card.premium{border-top:3px solid #000;padding-top:14px}
+@container (min-width:470px){.card.premium{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}.card.premium .body{padding-top:0}.card.premium h3{font-size:34px}.card.premium p.d{-webkit-line-clamp:6;font-size:16px}}
+.pin.prem{width:36px;height:46px;z-index:2}
 </style>
 </head>
 <body>
@@ -293,7 +299,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const safeUrl = u => /^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
 const S = {site: {}, pub: null, places: [], regions: {}, types: {}, map: null, db: null, me: null, canEdit: false, fav: new Set(),
-  f: {q: '', region: '', type: '', stay: false, boat: false, guests: 0}, hl: null, dbState: 'none', sync: {}, images: {}};
+  f: {q: '', region: '', type: '', stay: false, boat: false, premium: false, guests: 0}, hl: null, dbState: 'none', sync: {}, images: {}};
 const TYPE_COLOR = new Proxy({}, {get: () => '#000'});
 const TYPE_DEFAULT = {lokal: 'Festlokal', hotell: 'Hotell & boende', restaurang: 'Restaurang', bat: 'Båt & transfer', vigsel: 'Vigselplats', planering: 'Planering', florist: 'Florist', fotograf: 'Fotograf', catering: 'Catering', musik: 'Musik'};
 const typeName = t => S.types[t] || TYPE_DEFAULT[t] || t;
@@ -347,10 +353,10 @@ function merge(dbDocs) {
 const visible = () => S.places.filter(p => p.published !== false || S.canEdit);
 function filtered() {
   const f = S.f, q = f.q.trim().toLowerCase();
-  return visible().filter(p => (!f.region || p.region === f.region) && (!f.type || p.type === f.type) && (!f.stay || p.stay) && (!f.boat || p.boat)
+  return visible().filter(p => (!f.region || p.region === f.region) && (!f.type || p.type === f.type) && (!f.stay || p.stay) && (!f.boat || p.boat) && (!f.premium || p.premium)
     && (!f.guests || (p.guests || 0) >= f.guests)
     && (!q || [p.name, p.area, p.desc, regName(p.region), typeName(p.type), ...(p.tags || [])].join(' ').toLowerCase().includes(q)))
-    .sort((a, b) => (b.profile ? 1 : 0) - (a.profile ? 1 : 0) || a.name.localeCompare(b.name, 'sv'));
+    .sort((a, b) => (b.premium ? 1 : 0) - (a.premium ? 1 : 0) || (b.profile ? 1 : 0) - (a.profile ? 1 : 0) || a.name.localeCompare(b.name, 'sv'));
 }
 function km(a, b) { const R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
   const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
@@ -359,7 +365,7 @@ function km(a, b) { const R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng
 let MAPDATA = null;
 async function mapData() { if (!MAPDATA) MAPDATA = await (await fetch('pub/map.json')).json(); return MAPDATA; }
 const useLeaflet = () => SKG_STATIC && window.L;
-function pinSvg(color, fav) { return `<svg viewBox="0 0 30 38"><path d="M15 37C15 37 2 22.5 2 14A13 13 0 0 1 28 14C28 22.5 15 37 15 37Z" fill="${color}" stroke="#fff" stroke-width="2"/>${fav ? '<path d="M15 20l-4.2-4a2.6 2.6 0 0 1 3.7-3.7l.5.5.5-.5a2.6 2.6 0 0 1 3.7 3.7z" fill="#fff"/>' : '<circle cx="15" cy="14" r="5" fill="#fff"/>'}</svg>`; }
+function pinSvg(color, fav, prem) { return `<svg viewBox="0 0 30 38"><path d="M15 37C15 37 2 22.5 2 14A13 13 0 0 1 28 14C28 22.5 15 37 15 37Z" fill="${color}" stroke="#fff" stroke-width="2"/>${prem && !fav ? '<path d="M15 7.5l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#fff"/>' : fav ? '<path d="M15 20l-4.2-4a2.6 2.6 0 0 1 3.7-3.7l.5.5.5-.5a2.6 2.6 0 0 1 3.7 3.7z" fill="#fff"/>' : '<circle cx="15" cy="14" r="5" fill="#fff"/>'}</svg>`; }
 
 class SvgMap {
   constructor(el, opt = {}) {
@@ -428,12 +434,12 @@ class SvgMap {
     // kluster: gruppera nålar som hamnar nära varandra på skärmen
     const R = this.opt.mini ? 0 : 34, pts = this.items.map(p => { const [x, y] = this.toScreen(...this.P(p.lat, p.lng)); return {p, x, y}; })
       .filter(o => o.x > -60 && o.y > -60 && o.x < W + 60 && o.y < H + 60), groups = [];
-    for (const o of pts) { const g = R && groups.find(g => Math.hypot(g.x - o.x, g.y - o.y) < R); if (g) { g.list.push(o); g.x = g.list.reduce((s, a) => s + a.x, 0) / g.list.length; g.y = g.list.reduce((s, a) => s + a.y, 0) / g.list.length; } else groups.push({x: o.x, y: o.y, list: [o]}); }
+    for (const o of pts) { const g = R && !o.p.premium && groups.find(g => !g.list[0].p.premium && Math.hypot(g.x - o.x, g.y - o.y) < R); if (g) { g.list.push(o); g.x = g.list.reduce((s, a) => s + a.x, 0) / g.list.length; g.y = g.list.reduce((s, a) => s + a.y, 0) / g.list.length; } else groups.push({x: o.x, y: o.y, list: [o]}); }
     let html = ''; this._lab = [];
     if (!this.opt.mini && this.opt.labels) for (const [k, r] of Object.entries(S.regions)) { const [x, y] = this.toScreen(...this.P(r.lat, r.lng)); if (v.s < 8 && x > 0 && x < W && y > 0 && y < H && !this._lab.some(q => Math.abs(q[0] - x) < 150 && Math.abs(q[1] - y) < 26) && this._lab.push([x, y])) html += `<span class="rlabel" data-r="${esc(k)}" style="left:${x | 0}px;top:${(y - 46) | 0}px">${esc(r.name)}</span>`; }
     for (const g of groups) {
       if (g.list.length > 1) { const n = g.list.length, d = 30 + Math.min(n, 30) * 1.3; html += `<button class="cluster" data-ids="${esc(g.list.map(o => o.p.id).join(','))}" style="left:${g.x | 0}px;top:${g.y | 0}px;width:${d}px;height:${d}px" aria-label="${n} platser – zooma in">${n}</button>`; }
-      else { const o = g.list[0]; html += `<button class="pin${o.p.id === S.hl ? ' hl' : ''}" data-id="${esc(o.p.id)}" style="left:${o.x | 0}px;top:${o.y | 0}px" aria-label="${esc(o.p.name)}" title="${esc(o.p.name)}">${pinSvg(TYPE_COLOR[o.p.type] || '#b98a4e', S.fav.has(o.p.id))}</button>`; }
+      else { const o = g.list[0]; html += `<button class="pin${o.p.id === S.hl ? ' hl' : ''}${o.p.premium ? ' prem' : ''}" data-id="${esc(o.p.id)}" style="left:${o.x | 0}px;top:${o.y | 0}px" aria-label="${esc(o.p.name)}" title="${esc(o.p.name)}">${pinSvg(TYPE_COLOR[o.p.type] || '#b98a4e', S.fav.has(o.p.id), o.p.premium)}</button>`; }
     }
     if (this.popId) { const o = pts.find(o => o.p.id === this.popId); if (o) html += popHtml(o.p, o.x, o.y); }
     this.layer.innerHTML = html;
@@ -443,20 +449,20 @@ class LeafletMap {
   constructor(el, opt = {}) { this.opt = opt; this.items = []; el.classList.add('map'); el.style.cursor = 'auto';
     this.m = L.map(el, {zoomControl: !opt.mini, attributionControl: true, scrollWheelZoom: !opt.mini}).setView([60.5, 16], 5);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(this.m);
-    this.layer = L.markerClusterGroup ? L.markerClusterGroup({showCoverageOnHover: false, maxClusterRadius: 44}) : L.layerGroup(); this.m.addLayer(this.layer); this.mk = {};
+    this.layer = L.markerClusterGroup ? L.markerClusterGroup({showCoverageOnHover: false, maxClusterRadius: 44}) : L.layerGroup(); this.m.addLayer(this.layer); this.top = L.layerGroup().addTo(this.m); this.mk = {};
     if (opt.onPick) this.m.on('click', e => opt.onPick(e.latlng.lat, e.latlng.lng));
     this.ready = Promise.resolve(); new ResizeObserver(() => this.m.invalidateSize()).observe(el); }
-  icon(p) { return L.divIcon({className: '', html: `<span class="pin${p.id === S.hl ? ' hl' : ''}" data-id="${esc(p.id)}" style="position:absolute;left:0;top:0">${pinSvg(TYPE_COLOR[p.type] || '#b98a4e', S.fav.has(p.id))}</span>`, iconSize: [0, 0]}); }
-  setItems(items) { this.items = items; this.layer.clearLayers(); this.mk = {};
+  icon(p) { return L.divIcon({className: '', html: `<span class="pin${p.id === S.hl ? ' hl' : ''}${p.premium ? ' prem' : ''}" data-id="${esc(p.id)}" style="position:absolute;left:0;top:0">${pinSvg(TYPE_COLOR[p.type] || '#b98a4e', S.fav.has(p.id), p.premium)}</span>`, iconSize: [0, 0]}); }
+  setItems(items) { this.items = items; this.layer.clearLayers(); this.top.clearLayers(); this.mk = {};
     for (const p of items) { const mk = L.marker([p.lat, p.lng], {icon: this.icon(p), title: p.name}); mk.on('click', () => this.opt.onPin?.(p.id));
-      mk.on('mouseover', () => this.opt.onHover?.(p.id, true)); mk.on('mouseout', () => this.opt.onHover?.(p.id, false)); this.layer.addLayer(mk); this.mk[p.id] = mk; } }
+      mk.on('mouseover', () => this.opt.onHover?.(p.id, true)); mk.on('mouseout', () => this.opt.onHover?.(p.id, false)); (p.premium ? this.top : this.layer).addLayer(mk); if (p.premium) mk.setZIndexOffset(1000); this.mk[p.id] = mk; } }
   fitAll() { if (!this.items.length) return this.m.setView([60.5, 16], 5); this.m.fitBounds(L.latLngBounds(this.items.map(p => [p.lat, p.lng])), {padding: [50, 50], maxZoom: 11}); }
   focus(lat, lng, z = 11) { this.m.flyTo([lat, lng], Math.max(this.m.getZoom(), z), {duration: .6}); }
   fitBoxLL(b) { this.m.flyToBounds(b, {padding: [40, 40], duration: .6}); }
   highlight(id) { document.querySelectorAll('.leaflet-marker-icon .pin').forEach(p => p.classList.toggle('hl', p.dataset.id === id)); }
   openPop(id) { const p = this.items.find(x => x.id === id), mk = this.mk[id]; if (!p || !mk) return;
     const show = () => { L.popup({offset: [0, -40], maxWidth: 280, minWidth: 250, className: 'lpop'}).setLatLng([p.lat, p.lng]).setContent(popHtml(p)).openOn(this.m); };
-    this.layer.zoomToShowLayer ? this.layer.zoomToShowLayer(mk, show) : show(); }
+    this.layer.zoomToShowLayer && !p.premium ? this.layer.zoomToShowLayer(mk, show) : show(); }
   closePop() { this.m.closePopup(); }
   draw() {}
 }
@@ -464,7 +470,7 @@ const makeMap = (el, opt) => useLeaflet() ? new LeafletMap(el, opt) : new SvgMap
 function popHtml(p, x, y) {
   const style = x == null ? 'position:static;transform:none;width:auto;box-shadow:none' : `left:${x | 0}px;top:${y | 0}px`;
   return `<div class="pop" style="${style}"><button class="x" data-act="closepop" aria-label="Stäng">×</button><div class="pic">${art(p, 300, 120)}</div><div class="in">
-    <h4>${esc(p.name)}</h4><div class="muted" style="font-size:13px">${esc(typeName(p.type))} · ${esc(p.area)}</div>
+    ${p.premium ? '<span class="prem-tag">★ Premium</span>' : ''}<h4>${esc(p.name)}</h4><div class="muted" style="font-size:13px">${esc(typeName(p.type))} · ${esc(p.area)}</div>
     <div style="display:flex;gap:6px;margin-top:10px"><a class="btn pri sm" href="#plats/${encodeURIComponent(p.id)}" style="flex:1">Visa mer</a>${p.profile ? `<a class="btn sm" href="${esc(UTM(p.profile, 'karta-' + p.id))}" target="_blank" rel="noopener">Profil</a>` : ''}</div></div></div>`;
 }
 
@@ -479,14 +485,20 @@ function render() {
   if (h.startsWith('admin/')) return S.canEdit ? viewEdit(h.slice(6)) : viewHome();
   if (h.startsWith('plats/')) { if (!$('#explore')) viewHome(); return openDetail(h.slice(6)); }
   closeDetail();
-  if (h.startsWith('region/')) { S.f.region = h.slice(7); if (!$('#explore')) viewHome(); else update(); return scrollToExplore(true); }
+  if (h.startsWith('region/')) { S.f.region = h.slice(7); if (!$('#explore') || S.mode === 'fav') viewHome(); else update(); return showRegionMap(); }
   if (h === 'min-lista') return viewHome('fav');
   if (h === 'skargardar') { if (!$('#explore')) viewHome(); return $('#skargardar')?.scrollIntoView({behavior: 'smooth'}); }
   if (h === 'utforska') { if (!$('#explore')) viewHome(); return scrollToExplore(); }
   if (!$('#explore') || S.mode === 'fav') viewHome();
   else update();
 }
-function scrollToExplore(fit) { const el = $('#filters'); if (el) window.scrollTo({top: el.getBoundingClientRect().top + scrollY - 64, behavior: 'smooth'}); if (fit) fitRegion(); }
+function showRegionMap() {
+  // Skärgård vald: visa kartan. På mobil öppnas kartvyn, på dator skrollar sidan så att kartan fyller skärmen.
+  if (matchMedia('(max-width:960px)').matches) { document.body.classList.add('showmap'); window.scrollTo({top: 0}); update();
+    setTimeout(() => { if (S.map instanceof LeafletMap) S.map.m.invalidateSize(); S.map?.draw?.(); fitRegion(false); }, 40); return; }
+  requestAnimationFrame(() => { scrollToExplore(); fitRegion(); });
+}
+function scrollToExplore(fit) { const el = $('#explore'), f = $('#filters'), hd = $('header.top'); if (el) window.scrollTo({top: el.getBoundingClientRect().top + scrollY - (hd?.offsetHeight || 0) - (f?.offsetHeight || 0), behavior: 'smooth'}); if (fit) fitRegion(); }
 function renderFoot() { const ul = $('#foot-regions'), html = Object.entries(S.regions).map(([k, r]) => `<li><a href="#region/${esc(k)}">${esc(r.name)}</a></li>`).join(''); if (ul.dataset.h !== html) { ul.innerHTML = html; ul.dataset.h = html; } }
 function viewHome(mode) {
   S.mode = mode || 'all'; document.body.classList.remove('showmap');
@@ -509,6 +521,7 @@ function viewHome(mode) {
     <span class="sep"></span>
     <button class="chip${S.f.stay ? ' on' : ''}" data-tog="stay">Boende på plats</button>
     <button class="chip${S.f.boat ? ' on' : ''}" data-tog="boat">Nås med båt</button>
+    ${visible().some(p => p.premium) ? `<button class="chip${S.f.premium ? ' on' : ''}" data-tog="premium">★ Premium</button>` : ''}
     <select class="chip" id="f-guests" aria-label="Antal gäster"><option value="0">Alla storlekar</option>${[50, 80, 100, 130].map(n => `<option value="${n}"${S.f.guests === n ? ' selected' : ''}>Minst ${n} gäster</option>`).join('')}</select>
   </div></div>
   <div class="explore" id="explore">
@@ -569,8 +582,8 @@ function update() {
 function cardHtml(p) {
   const facts = [...new Set([p.guests ? `Upp till ${p.guests} gäster` : '', p.stay ? 'Boende' : '', p.boat ? 'Nås med båt' : '', ...(p.tags || []).slice(0, 2)].filter(Boolean))].slice(0, 4);
   const prof = UTM(p.profile, 'kort-' + p.id), web = safeUrl(p.web);
-  return `<article class="card" data-id="${esc(p.id)}" tabindex="-1">
-    <div class="pic" data-open="${esc(p.id)}">${art(p)}<span class="badge"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${TYPE_COLOR[p.type] || '#b98a4e'}"></span>${esc(typeName(p.type))}</span>
+  return `<article class="card${p.premium ? ' premium' : ''}" data-id="${esc(p.id)}" tabindex="-1">
+    <div class="pic" data-open="${esc(p.id)}">${art(p)}${p.premium ? '<span class="badge prem">★ Premium</span>' : ''}<span class="badge"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${TYPE_COLOR[p.type] || '#b98a4e'}"></span>${esc(typeName(p.type))}</span>
       <button class="heart${S.fav.has(p.id) ? ' on' : ''}" data-fav="${esc(p.id)}" data-id="${esc(p.id)}" aria-pressed="${S.fav.has(p.id)}" aria-label="Spara ${esc(p.name)}"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.3 5 6.7 5c2 0 3.6 1.1 4.3 2.6h2C13.7 6.1 15.3 5 17.3 5 20.7 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="none" stroke="#1d3a4a" stroke-width="1.8"/></svg></button></div>
     <div class="body">
       <h3 data-open="${esc(p.id)}">${esc(p.name)}</h3>
@@ -606,7 +619,7 @@ function openDetail(id) {
     <div class="hero2">${art(p, 840, 360)}<button class="heart${S.fav.has(p.id) ? ' on' : ''}" data-fav="${esc(p.id)}" data-id="${esc(p.id)}" aria-label="Spara" style="right:68px;top:14px;width:44px;height:44px"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.3 5 6.7 5c2 0 3.6 1.1 4.3 2.6h2C13.7 6.1 15.3 5 17.3 5 20.7 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="none" stroke="#1d3a4a" stroke-width="1.8"/></svg></button></div>
     <div class="in">
       <div class="kicker">${esc(typeName(p.type))} · ${esc(p.area)} · <a href="#region/${esc(p.region)}">${esc(regName(p.region))}</a></div>
-      <h2>${esc(p.name)}</h2>
+      ${p.premium ? '<span class="prem-tag">★ Premium</span>' : ''}<h2>${esc(p.name)}</h2>
       <div class="facts">${[p.guests ? `Upp till ${p.guests} gäster` : '', p.stay ? 'Boende på plats' : '', p.boat ? 'Nås med båt' : '', ...(p.tags || []).filter(t => !/^Boende$/i.test(t))].filter(Boolean).map(t => `<span class="fact">${esc(t)}</span>`).join('')}</div>
       <div class="grid">
         <div><p class="lead">${esc(p.desc)}</p>
@@ -633,8 +646,8 @@ function viewAdmin() {
   $('#app').innerHTML = `<div class="wrap admin">
     <h1>Admin</h1><p class="muted">Lägg till, ändra och dölj platser. Ändringar syns direkt här och för alla inloggade. Besökare utan inloggning och Git-sajten får dem vid nästa synk.</p>
     <div class="panel"><div class="adminbar"><a class="btn pri" href="#admin/ny">+ Ny plats</a><input id="a-q" type="search" placeholder="Filtrera"><span class="status ${S.dbState === 'ok' ? 'ok' : 'warn'}">${S.dbState === 'ok' ? `Databasen är ansluten · ${S.dbCount || 0} ändrade platser` : 'Databasen svarar inte – ändringar kan inte sparas just nu'}</span></div>
-    <div style="overflow-x:auto;margin-top:14px"><table class="atable"><thead><tr><th>Namn</th><th>Typ</th><th>Skärgård</th><th>Profil</th><th>Status</th><th></th></tr></thead><tbody id="a-rows">
-    ${rows.map(p => `<tr class="${p.published === false ? 'off' : ''}" data-q="${esc((p.name + ' ' + p.area + ' ' + p.region).toLowerCase())}"><td><b>${esc(p.name)}</b><br><small class="muted">${esc(p.area)}</small></td><td>${esc(typeName(p.type))}</td><td>${esc(regName(p.region))}</td><td>${p.profile ? '✓' : '–'}</td><td>${p.published === false ? 'Dold' : 'Publicerad'}</td><td style="white-space:nowrap"><a class="btn sm" href="#admin/${encodeURIComponent(p.id)}">Redigera</a> <a class="btn sm" href="#plats/${encodeURIComponent(p.id)}">Visa</a></td></tr>`).join('')}
+    <div style="overflow-x:auto;margin-top:14px"><table class="atable"><thead><tr><th>Namn</th><th>Typ</th><th>Skärgård</th><th>Profil</th><th>Premium</th><th>Status</th><th></th></tr></thead><tbody id="a-rows">
+    ${rows.map(p => `<tr class="${p.published === false ? 'off' : ''}" data-q="${esc((p.name + ' ' + p.area + ' ' + p.region).toLowerCase())}"><td><b>${esc(p.name)}</b><br><small class="muted">${esc(p.area)}</small></td><td>${esc(typeName(p.type))}</td><td>${esc(regName(p.region))}</td><td>${p.profile ? '✓' : '–'}</td><td>${p.premium ? '★' : '–'}</td><td>${p.published === false ? 'Dold' : 'Publicerad'}</td><td style="white-space:nowrap"><a class="btn sm" href="#admin/${encodeURIComponent(p.id)}">Redigera</a> <a class="btn sm" href="#plats/${encodeURIComponent(p.id)}">Visa</a></td></tr>`).join('')}
     </tbody></table></div></div>
     <div class="panel" id="heropanel"></div>
     <div class="panel" id="syncpanel"></div>
@@ -675,7 +688,7 @@ function viewEdit(id) {
     <label>Bild (ladda upp)<input name="img" type="file" accept="image/*"></label>
     <label class="full">Bild-URL från profilen (används på Git-sajten)<input name="imgUrl" type="text" inputmode="url" placeholder="https://brollopsguiden.b-cdn.net/…" value="${esc(p.imgUrl || '')}"></label>
     ${p.img && S.images[p.img] ? '<div class="row"><label><input type="checkbox" name="noimg"> Ta bort uppladdad bild</label></div>' : ''}
-    <div class="row"><label><input type="checkbox" name="stay"${p.stay ? ' checked' : ''}> Boende på plats</label><label><input type="checkbox" name="boat"${p.boat ? ' checked' : ''}> Nås med båt</label><label><input type="checkbox" name="published"${p.published !== false ? ' checked' : ''}> Publicerad</label></div>
+    <div class="row"><label><input type="checkbox" name="stay"${p.stay ? ' checked' : ''}> Boende på plats</label><label><input type="checkbox" name="boat"${p.boat ? ' checked' : ''}> Nås med båt</label><label><input type="checkbox" name="published"${p.published !== false ? ' checked' : ''}> Publicerad</label><label><input type="checkbox" name="premium"${p.premium ? ' checked' : ''}> ★ Premium – visas först, större kort och egen nål</label></div>
     <div class="row"><label>Lat <input name="lat" type="number" step="0.0001" value="${p.lat}" style="width:120px"></label><label>Lng <input name="lng" type="number" step="0.0001" value="${p.lng}" style="width:120px"></label><span class="muted" style="font-size:13px">Klicka på kartan för att flytta nålen.</span></div>
     <div class="pickmap" id="pickmap"></div>
     <div class="row"><button class="btn pri" type="submit">Spara</button><a class="btn" href="#admin">Avbryt</a>${isNew ? '' : '<button class="btn" type="button" id="delbtn" style="margin-left:auto;color:#a33">Ta bort</button>'}</div>
@@ -688,7 +701,7 @@ function viewEdit(id) {
     const nid = isNew ? g('name').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'plats-' + Date.now() : p.id;
     if (isNew && S.places.some(x => x.id === nid)) return toast('Det finns redan en plats med det namnet.');
     const data = {name: g('name'), type: g('type'), region: g('region'), area: g('area'), guests: +g('guests') || null, desc: g('desc'), profile: safeUrl(g('profile')), web: safeUrl(g('web')), email: g('email'),
-      instagram: g('instagram'), imgUrl: safeUrl(g('imgUrl')), tags: g('tags').split(',').map(s => s.trim()).filter(Boolean), src: safeUrl(g('src')), stay: !!fd.get('stay'), boat: !!fd.get('boat'), published: !!fd.get('published'),
+      instagram: g('instagram'), imgUrl: safeUrl(g('imgUrl')), tags: g('tags').split(',').map(s => s.trim()).filter(Boolean), src: safeUrl(g('src')), stay: !!fd.get('stay'), boat: !!fd.get('boat'), published: !!fd.get('published'), premium: !!fd.get('premium'),
       lat: +g('lat'), lng: +g('lng'), updatedAt: Date.now()};
     if (!data.name || !isFinite(data.lat) || !isFinite(data.lng)) return toast('Fyll i namn och läge.');
     try {
