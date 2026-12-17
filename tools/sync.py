@@ -26,6 +26,13 @@ for d in db.get('places', []):
     elif 'img' in x:
         if x['img'] and save_img(x['img'], f'img/{i}.jpg'): new['imgSrc'] = f'pub/img/{i}.jpg'
         elif not x['img']: new.pop('imgSrc', None)
+    if 'gallery' in x:
+        gal = []
+        for n, g in enumerate(x.get('gallery') or []):
+            key = g.get('asset') or g.get('img')
+            if key and save_img(key, f'img/{i}-{n + 2}.jpg'): gal.append({'src': f'pub/img/{i}-{n + 2}.jpg'})
+            elif str(g.get('src', '')).startswith('pub/'): gal.append({'src': g['src']})
+        new['gallery'] = gal
     if i not in by: added += 1
     elif new != by[i]: changed += 1
     by[i] = new

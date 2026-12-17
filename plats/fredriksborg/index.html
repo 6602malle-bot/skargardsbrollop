@@ -263,7 +263,21 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
 .prem-tag{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:#000;color:#fff;padding:6px 9px;margin-bottom:6px}
 .cards{container-type:inline-size}
 .card.premium{border-top:3px solid #000;padding-top:14px}
-@container (min-width:470px){.card.premium{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}.card.premium .body{padding-top:0}.card.premium h3{font-size:34px}.card.premium p.d{-webkit-line-clamp:6;font-size:16px}}
+.card.premium{grid-column:1/-1}
+.card.premium .pic{aspect-ratio:16/9}
+.card.premium h3{font-size:clamp(28px,4vw,40px)}
+.card.premium p.d{-webkit-line-clamp:5;font-size:16px;max-width:720px}
+.card.premium .actions{max-width:520px}
+.slides{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.snav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;line-height:1;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.snav.prev{left:12px}.snav.next{right:12px}
+.scount{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.7);color:#fff;font:600 11px/1 var(--sans);letter-spacing:.08em;padding:6px 9px;z-index:2}
+.gal{display:flex;flex-wrap:wrap;gap:10px;grid-column:1/-1}
+.gal figure{margin:0;width:120px}
+.gal img{width:120px;height:80px;object-fit:cover;display:block;background:var(--sand)}
+.gal label{flex-direction:row!important;gap:6px!important;font-size:12px!important;text-transform:none!important;letter-spacing:0!important;margin-top:4px}
 .pin.prem{width:36px;height:46px;z-index:2}
 </style>
 </head>
@@ -361,6 +375,26 @@ function filtered() {
 }
 function km(a, b) { const R = 6371, dLat = (b.lat - a.lat) * Math.PI / 180, dLng = (b.lng - a.lng) * Math.PI / 180;
   const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
+
+/* ---------- Bildspel (huvudbild + fler bilder) ---------- */
+const gallery = p => Array.isArray(p.gallery) ? p.gallery.filter(g => g && typeof g === 'object') : [];
+function galSrc(g) {
+  if (!SKG_STATIC && g.asset && /^[\w-]+$/.test(g.asset)) return '/_blob/' + g.asset;
+  if (g.img && S.images[g.img]) return S.images[g.img];
+  if (g.src && /^pub\/[\w\/.-]+$/.test(g.src)) return g.src;
+  return '';
+}
+function allImages(p) { return [photo(p), ...gallery(p).map(galSrc)].filter(Boolean); }
+function slides(p) {
+  const imgs = allImages(p); if (imgs.length < 2) return art(p);
+  return `<div class="slides" data-slides>${imgs.map((u, i) => `<img src="${esc(u)}" alt="${esc(p.name)} – bild ${i + 1}" loading="lazy" data-fb="1">`).join('')}</div>
+    <button class="snav prev" data-slide="-1" aria-label="Föregående bild">‹</button><button class="snav next" data-slide="1" aria-label="Nästa bild">›</button><span class="scount">1 / ${imgs.length}</span>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-slide]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+  const sl = b.parentElement.querySelector('[data-slides]'); if (sl) sl.scrollBy({left: +b.dataset.slide * sl.clientWidth, behavior: 'smooth'}); }, true);
+document.addEventListener('scroll', e => { const sl = e.target; if (!sl?.matches?.('[data-slides]')) return; const c = sl.parentElement.querySelector('.scount');
+  if (c) c.textContent = `${Math.round(sl.scrollLeft / sl.clientWidth) + 1} / ${sl.children.length}`; }, true);
+addEventListener('keydown', e => { if (!$('#detail') || !/Arrow(Left|Right)/.test(e.key)) return; const sl = $('#detail [data-slides]'); if (sl) sl.scrollBy({left: (e.key === 'ArrowRight' ? 1 : -1) * sl.clientWidth, behavior: 'smooth'}); });
 
 /* ---------- Kartor: ritad SVG-karta (artefakten) eller Leaflet + OSM (Git) ---------- */
 let MAPDATA = null;
@@ -584,7 +618,7 @@ function cardHtml(p) {
   const facts = [...new Set([p.guests ? `Upp till ${p.guests} gäster` : '', p.stay ? 'Boende' : '', p.boat ? 'Nås med båt' : '', ...(p.tags || []).slice(0, 2)].filter(Boolean))].slice(0, 4);
   const prof = UTM(p.profile, 'kort-' + p.id), web = safeUrl(p.web);
   return `<article class="card${p.premium ? ' premium' : ''}" data-id="${esc(p.id)}" tabindex="-1">
-    <div class="pic" data-open="${esc(p.id)}">${art(p)}${p.premium ? '<span class="badge prem">★ Premium</span>' : ''}<span class="badge"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${TYPE_COLOR[p.type] || '#b98a4e'}"></span>${esc(typeName(p.type))}</span>
+    <div class="pic" data-open="${esc(p.id)}">${p.premium ? slides(p) : art(p)}${p.premium ? '<span class="badge prem">★ Premium</span>' : ''}<span class="badge"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${TYPE_COLOR[p.type] || '#b98a4e'}"></span>${esc(typeName(p.type))}</span>
       <button class="heart${S.fav.has(p.id) ? ' on' : ''}" data-fav="${esc(p.id)}" data-id="${esc(p.id)}" aria-pressed="${S.fav.has(p.id)}" aria-label="Spara ${esc(p.name)}"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.3 5 6.7 5c2 0 3.6 1.1 4.3 2.6h2C13.7 6.1 15.3 5 17.3 5 20.7 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="none" stroke="#1d3a4a" stroke-width="1.8"/></svg></button></div>
     <div class="body">
       <h3 data-open="${esc(p.id)}">${esc(p.name)}</h3>
@@ -617,7 +651,7 @@ function openDetail(id) {
     el.addEventListener('click', e => { if (e.target === el || e.target.closest('.close')) { history.length > 1 && S.cameFromApp ? history.back() : (location.hash = 'utforska'); } }); }
   S.cameFromApp = true; document.body.style.overflow = 'hidden';
   el.innerHTML = `<div class="sheet"><button class="close" aria-label="Stäng">×</button>
-    <div class="hero2">${art(p, 840, 360)}<button class="heart${S.fav.has(p.id) ? ' on' : ''}" data-fav="${esc(p.id)}" data-id="${esc(p.id)}" aria-label="Spara" style="right:68px;top:14px;width:44px;height:44px"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.3 5 6.7 5c2 0 3.6 1.1 4.3 2.6h2C13.7 6.1 15.3 5 17.3 5 20.7 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="none" stroke="#1d3a4a" stroke-width="1.8"/></svg></button></div>
+    <div class="hero2">${slides(p)}<button class="heart${S.fav.has(p.id) ? ' on' : ''}" data-fav="${esc(p.id)}" data-id="${esc(p.id)}" aria-label="Spara" style="right:68px;top:14px;width:44px;height:44px"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.3 5 6.7 5c2 0 3.6 1.1 4.3 2.6h2C13.7 6.1 15.3 5 17.3 5 20.7 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="none" stroke="#1d3a4a" stroke-width="1.8"/></svg></button></div>
     <div class="in">
       <div class="kicker">${esc(typeName(p.type))} · ${esc(p.area)} · <a href="#region/${esc(p.region)}">${esc(regName(p.region))}</a></div>
       ${p.premium ? '<span class="prem-tag">★ Premium</span>' : ''}<h2>${esc(p.name)}</h2>
@@ -687,6 +721,8 @@ function viewEdit(id) {
     <label class="full">Taggar (kommaseparerade)<input name="tags" value="${esc((p.tags || []).join(', '))}"></label>
     <label>Källa (länk)<input name="src" type="text" inputmode="url" value="${esc(p.src || '')}"></label>
     <label>Bild (ladda upp)<input name="img" type="file" accept="image/*"></label>
+    <div class="gal">${gallery(p).map((g, i) => `<figure><img src="${esc(galSrc(g))}" alt=""><label><input type="checkbox" name="galdel" value="${i}"> Ta bort</label></figure>`).join('')}</div>
+    <label class="full">Fler bilder (bildspel på premiumkortet och i detaljvyn – välj flera)<input name="gal" type="file" accept="image/*" multiple></label>
     <label class="full">Bild-URL från profilen (används på Git-sajten)<input name="imgUrl" type="text" inputmode="url" placeholder="https://brollopsguiden.b-cdn.net/…" value="${esc(p.imgUrl || '')}"></label>
     ${p.img && S.images[p.img] ? '<div class="row"><label><input type="checkbox" name="noimg"> Ta bort uppladdad bild</label></div>' : ''}
     <div class="row"><label><input type="checkbox" name="stay"${p.stay ? ' checked' : ''}> Boende på plats</label><label><input type="checkbox" name="boat"${p.boat ? ' checked' : ''}> Nås med båt</label><label><input type="checkbox" name="published"${p.published !== false ? ' checked' : ''}> Publicerad</label><label><input type="checkbox" name="premium"${p.premium ? ' checked' : ''}> ★ Premium – visas först, större kort och egen nål</label></div>
@@ -709,6 +745,10 @@ function viewEdit(id) {
       if (fd.get('noimg')) data.img = null;
       if (fd.get('noimg')) data.imgAsset = null;
       const file = fd.get('img'); if (file && file.size) { const up = await storeImage(file, 1400, 'img-' + nid); Object.assign(data, up); }
+      const del = new Set(fd.getAll('galdel').map(Number)), gal = gallery(p).filter((g, i) => !del.has(i));
+      const files = fd.getAll('gal').filter(f => f && f.size);
+      for (const [k, f] of files.entries()) { toast(`Laddar upp bild ${k + 1} av ${files.length} …`); const up = await storeImage(f, 1800, `gal-${nid}-${Date.now()}-${k}`); gal.push(up.imgAsset ? {asset: up.imgAsset} : {img: up.img}); }
+      data.gallery = gal;
       await S.db.doc('places/' + nid).set({...(S.dbDocs?.[nid] || {}), ...data, deleted: false}); toast('Sparat'); location.hash = 'admin';
     } catch (err) { console.error(err); toast('Det gick inte att spara. Har du redigeringsbehörighet?'); } });
   $('#delbtn')?.addEventListener('click', async () => { if (!confirm(`Ta bort ${p.name}? Den försvinner från sajten vid nästa synk.`)) return;
@@ -764,6 +804,7 @@ async function init() {
   db.collection('places').onSnapshot(snap => { if (snap.metadata.fromCache && !snap.size && S.dbState === 'ok') return;
     S.dbDocs = Object.fromEntries(snap.docs.map(d => [d.id, d.data()])); S.dbCount = snap.size; S.dbState = 'ok';
     merge(snap.docs.map(d => ({id: d.id, ...d.data()})));
+    for (const p of S.places) for (const g of gallery(p)) if (g.img && !S.images[g.img]) db.doc('images/' + g.img).get().then(d => { if (d.exists) { S.images[g.img] = d.data().src; refresh(); } }).catch(() => {});
     for (const p of S.places) if (p.img && !S.images[p.img]) db.doc('images/' + p.img).get().then(d => { if (d.exists) { S.images[p.img] = d.data().src; refresh(); } }).catch(() => {});
     refresh(); }, err => { console.error(err); S.dbState = 'error'; refresh(); });
   db.doc('config/site').onSnapshot(d => { S.site = {...(S.pub.site || {}), ...(d.exists ? d.data() : {})};
