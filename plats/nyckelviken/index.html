@@ -315,7 +315,7 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
   <div class="fine">Uppgifterna är sammanställda från platsernas och turistorganisationernas egna sidor. Kontrollera alltid kapacitet, priser och säsong direkt med platsen. Kartdata: Natural Earth (public domain)<span id="osm-credit" hidden> och © OpenStreetMap-bidragsgivare</span>. <a href="#" id="cookie-settings" hidden style="color:inherit">Ändra val om kakor</a></div>
 </div></footer>
 <script>
-window.SKG_STATIC = true; window.SKG_TILES = {"url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png", "maxZoom": 19, "maxNativeZoom": 19, "attribution": "\u00a9 \u003ca href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap\u003c/a>-bidragsgivare"}; if (!location.hash) history.replaceState(null, '', '#plats/nyckelviken');
+window.SKG_STATIC = true; window.SKG_TILES = {"url": "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}.png?key=cb1_5rnr_1_7b6cfabb0ad3a045279e16b4", "maxZoom": 20, "maxNativeZoom": 18, "attribution": "\u00a9 \u003ca href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap\u003c/a>-bidragsgivare, \u00a9 \u003ca href=\"https://carto.com/attribution/\">CARTO\u003c/a>"}; if (!location.hash) history.replaceState(null, '', '#plats/nyckelviken');
 const SKG_STATIC = !!window.SKG_STATIC;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
