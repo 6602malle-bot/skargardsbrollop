@@ -284,6 +284,8 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
 .region .pic{position:relative}
 .region:hover .pic img.photo{transform:scale(1.03)}
 .region .pic img.photo{transition:transform .5s}
+.transit{border-left:3px solid #000;padding:4px 0 4px 14px;margin:0 0 20px}
+.transit p{margin:6px 0 0;font-size:15px}
 </style>
 </head>
 <body>
@@ -297,7 +299,7 @@ img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;disp
     <span id="nav-admin" hidden></span>
   </nav>
 </div></header>
-<main id="app"><div class="wrap" style="padding:40px 0"><p><a href="./">Skärgårdsbröllop</a> › <a href="skargard/gotland/">Gotland och Fårö</a></p><h1>Visby S:ta Maria domkyrka</h1><p>Vigselplats · Visby · Gotland och Fårö</p><p>Domkyrkan mitt i Visby innerstad. Vigslar på lördagar.</p><ul></ul></div></main>
+<main id="app"><div class="wrap" style="padding:40px 0"><p><a href="./">Skärgårdsbröllop</a> › <a href="skargard/gotland/">Gotland och Fårö</a></p><h1>Visby S:ta Maria domkyrka</h1><p>Vigselplats · Visby · Gotland och Fårö</p><p>Domkyrkan mitt i Visby innerstad. Vigslar på lördagar.</p><h2>Så tar ni er dit</h2><p>Gotlandsfärjan från Nynäshamn eller Oskarshamn, kyrkan ligger nära hamnen i Visby.</p><ul></ul></div></main>
 <button class="togglemap" id="togglemap" hidden></button>
 <footer><div class="wrap">
   <div class="cols">
@@ -318,7 +320,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const safeUrl = u => /^https:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
 const S = {site: {}, pub: null, places: [], regions: {}, types: {}, map: null, db: null, me: null, canEdit: false, fav: new Set(),
-  f: {q: '', region: '', type: '', stay: false, boat: false, premium: false, guests: 0}, hl: null, dbState: 'none', sync: {}, images: {}};
+  f: {q: '', region: '', type: '', stay: false, boat: false, premium: false, pt: false, guests: 0}, hl: null, dbState: 'none', sync: {}, images: {}};
 const TYPE_COLOR = new Proxy({}, {get: () => '#000'});
 const TYPE_DEFAULT = {lokal: 'Festlokal', hotell: 'Hotell & boende', restaurang: 'Restaurang', bat: 'Båt & transfer', vigsel: 'Vigselplats', planering: 'Planering', florist: 'Florist', fotograf: 'Fotograf', catering: 'Catering', musik: 'Musik'};
 const typeName = t => S.types[t] || TYPE_DEFAULT[t] || t;
@@ -373,7 +375,7 @@ function merge(dbDocs) {
 const visible = () => S.places.filter(p => p.published !== false || S.canEdit);
 function filtered() {
   const f = S.f, q = f.q.trim().toLowerCase();
-  return visible().filter(p => (!f.region || p.region === f.region) && (!f.type || p.type === f.type) && (!f.stay || p.stay) && (!f.boat || p.boat) && (!f.premium || p.premium)
+  return visible().filter(p => (!f.region || p.region === f.region) && (!f.type || p.type === f.type) && (!f.stay || p.stay) && (!f.boat || p.boat) && (!f.premium || p.premium) && (!f.pt || p.pt)
     && (!f.guests || (p.guests || 0) >= f.guests)
     && (!q || [p.name, p.area, p.desc, regName(p.region), typeName(p.type), ...(p.tags || [])].join(' ').toLowerCase().includes(q)))
     .sort((a, b) => (b.premium ? 1 : 0) - (a.premium ? 1 : 0) || (b.profile ? 1 : 0) - (a.profile ? 1 : 0) || a.name.localeCompare(b.name, 'sv'));
@@ -510,7 +512,7 @@ const makeMap = (el, opt) => useLeaflet() ? new LeafletMap(el, opt) : new SvgMap
 function popHtml(p, x, y) {
   const style = x == null ? 'position:static;transform:none;width:auto;box-shadow:none' : `left:${x | 0}px;top:${y | 0}px`;
   return `<div class="pop" style="${style}"><button class="x" data-act="closepop" aria-label="Stäng">×</button><div class="pic">${art(p, 300, 120)}</div><div class="in">
-    ${p.premium ? '<span class="prem-tag">★ Premium</span>' : ''}<h4>${esc(p.name)}</h4><div class="muted" style="font-size:13px">${esc(typeName(p.type))} · ${esc(p.area)}</div>
+    ${p.premium ? '<span class="prem-tag">★ Premium</span>' : ''}<h4>${esc(p.name)}</h4><div class="muted" style="font-size:13px">${esc(typeName(p.type))} · ${esc(p.area)}</div>${p.pt ? '<div style="font-size:12px;margin-top:4px">Kommunal båt/färja</div>' : ''}
     <div style="display:flex;gap:6px;margin-top:10px"><a class="btn pri sm" href="#plats/${encodeURIComponent(p.id)}" style="flex:1">Visa mer</a>${p.profile ? `<a class="btn sm" href="${esc(UTM(p.profile, 'karta-' + p.id))}" target="_blank" rel="noopener">Profil</a>` : ''}</div></div></div>`;
 }
 
@@ -561,6 +563,7 @@ function viewHome(mode) {
     <span class="sep"></span>
     <button class="chip${S.f.stay ? ' on' : ''}" data-tog="stay">Boende på plats</button>
     <button class="chip${S.f.boat ? ' on' : ''}" data-tog="boat">Nås med båt</button>
+    <button class="chip${S.f.pt ? ' on' : ''}" data-tog="pt" title="Kollektivtrafik: kommunal båt eller avgiftsfri vägfärja">Kommunal båt/färja</button>
     ${visible().some(p => p.premium) ? `<button class="chip${S.f.premium ? ' on' : ''}" data-tog="premium">★ Premium</button>` : ''}
     <select class="chip" id="f-guests" aria-label="Antal gäster"><option value="0">Alla storlekar</option>${[50, 80, 100, 130].map(n => `<option value="${n}"${S.f.guests === n ? ' selected' : ''}>Minst ${n} gäster</option>`).join('')}</select>
   </div></div>
@@ -621,7 +624,7 @@ function update() {
   const tg = $('#togglemap'); tg.innerHTML = document.body.classList.contains('showmap') ? 'Visa lista' : `Visa karta (${list.length})`;
 }
 function cardHtml(p) {
-  const facts = [...new Set([p.guests ? `Upp till ${p.guests} gäster` : '', p.stay ? 'Boende' : '', p.boat ? 'Nås med båt' : '', ...(p.tags || []).slice(0, 2)].filter(Boolean))].slice(0, 4);
+  const facts = [...new Set([p.pt ? 'Kommunal båt/färja' : '', p.guests ? `Upp till ${p.guests} gäster` : '', p.stay ? 'Boende' : '', p.boat ? 'Nås med båt' : '', ...(p.tags || []).slice(0, 2)].filter(Boolean))].slice(0, 4);
   const prof = UTM(p.profile, 'kort-' + p.id), web = safeUrl(p.web);
   return `<article class="card${p.premium ? ' premium' : ''}" data-id="${esc(p.id)}" tabindex="-1">
     <div class="pic" data-open="${esc(p.id)}">${p.premium ? slides(p) : art(p)}${p.premium ? '<span class="badge prem">★ Premium</span>' : ''}<span class="badge"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:${TYPE_COLOR[p.type] || '#b98a4e'}"></span>${esc(typeName(p.type))}</span>
@@ -663,7 +666,7 @@ function openDetail(id) {
       ${p.premium ? '<span class="prem-tag">★ Premium</span>' : ''}<h2>${esc(p.name)}</h2>
       <div class="facts">${[p.guests ? `Upp till ${p.guests} gäster` : '', p.stay ? 'Boende på plats' : '', p.boat ? 'Nås med båt' : '', ...(p.tags || []).filter(t => !/^Boende$/i.test(t))].filter(Boolean).map(t => `<span class="fact">${esc(t)}</span>`).join('')}</div>
       <div class="grid">
-        <div><p class="lead">${esc(p.desc)}</p>
+        <div><p class="lead">${esc(p.desc)}</p>${p.transit ? `<div class="transit"><div class="eyebrow">${p.pt ? 'Så tar ni er dit med kollektivtrafik' : 'Så tar ni er dit'}</div><p>${esc(p.transit)}</p></div>` : ''}
           <div class="actions" style="flex-wrap:wrap">${prof ? `<a class="btn pri" href="${esc(prof)}" target="_blank" rel="noopener">Se profilen på Bröllopsguiden</a>` : ''}${web ? `<a class="btn" href="${esc(web)}" target="_blank" rel="noopener">Webbplats ↗</a>` : ''}${mail ? `<a class="btn" href="mailto:${esc(mail)}">E-post</a>` : ''}${ig ? `<a class="btn" href="https://www.instagram.com/${esc(ig)}/" target="_blank" rel="noopener">Instagram</a>` : ''}<button class="btn" data-share="${esc(p.id)}">Dela</button></div>
           ${S.canEdit ? `<p><a href="#admin/${encodeURIComponent(p.id)}">Redigera platsen</a></p>` : ''}
         </div>
@@ -731,6 +734,8 @@ function viewEdit(id) {
     <label class="full">Fler bilder (bildspel på premiumkortet och i detaljvyn – välj flera)<input name="gal" type="file" accept="image/*" multiple></label>
     <label class="full">Bild-URL från profilen (används på Git-sajten)<input name="imgUrl" type="text" inputmode="url" placeholder="https://brollopsguiden.b-cdn.net/…" value="${esc(p.imgUrl || '')}"></label>
     ${p.img && S.images[p.img] ? '<div class="row"><label><input type="checkbox" name="noimg"> Ta bort uppladdad bild</label></div>' : ''}
+    <label class="full">Så tar man sig dit (båt, färja, buss)<textarea name="transit" style="min-height:70px">${esc(p.transit || '')}</textarea></label>
+    <div class="row"><label><input type="checkbox" name="pt"${p.pt ? ' checked' : ''}> Nås med kommunal båt eller färja</label></div>
     <div class="row"><label><input type="checkbox" name="stay"${p.stay ? ' checked' : ''}> Boende på plats</label><label><input type="checkbox" name="boat"${p.boat ? ' checked' : ''}> Nås med båt</label><label><input type="checkbox" name="published"${p.published !== false ? ' checked' : ''}> Publicerad</label><label><input type="checkbox" name="premium"${p.premium ? ' checked' : ''}> ★ Premium – visas först, större kort och egen nål</label></div>
     <div class="row"><label>Lat <input name="lat" type="number" step="0.0001" value="${p.lat}" style="width:120px"></label><label>Lng <input name="lng" type="number" step="0.0001" value="${p.lng}" style="width:120px"></label><span class="muted" style="font-size:13px">Klicka på kartan för att flytta nålen.</span></div>
     <div class="pickmap" id="pickmap"></div>
@@ -744,7 +749,7 @@ function viewEdit(id) {
     const nid = isNew ? g('name').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'plats-' + Date.now() : p.id;
     if (isNew && S.places.some(x => x.id === nid)) return toast('Det finns redan en plats med det namnet.');
     const data = {name: g('name'), type: g('type'), region: g('region'), area: g('area'), guests: +g('guests') || null, desc: g('desc'), profile: safeUrl(g('profile')), web: safeUrl(g('web')), email: g('email'),
-      instagram: g('instagram'), imgUrl: safeUrl(g('imgUrl')), tags: g('tags').split(',').map(s => s.trim()).filter(Boolean), src: safeUrl(g('src')), stay: !!fd.get('stay'), boat: !!fd.get('boat'), published: !!fd.get('published'), premium: !!fd.get('premium'),
+      instagram: g('instagram'), imgUrl: safeUrl(g('imgUrl')), tags: g('tags').split(',').map(s => s.trim()).filter(Boolean), src: safeUrl(g('src')), stay: !!fd.get('stay'), boat: !!fd.get('boat'), published: !!fd.get('published'), premium: !!fd.get('premium'), pt: !!fd.get('pt'), transit: g('transit'),
       lat: +g('lat'), lng: +g('lng'), updatedAt: Date.now()};
     if (!data.name || !isFinite(data.lat) || !isFinite(data.lng)) return toast('Fyll i namn och läge.');
     try {

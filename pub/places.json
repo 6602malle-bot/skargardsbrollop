@@ -127,7 +127,9 @@
     "Boende",
     "Sommar"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Blekingetrafikens skärgårdsbåt från Karlshamn samt Tjäröbåten från Järnavik, cirka 15 minuter. Säsong april–september."
   },
   {
    "id": "furillen",
@@ -148,7 +150,9 @@
     "Design",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Gotlandsfärjan från Nynäshamn eller Oskarshamn till Visby, därefter bil eller buss norrut."
   },
   {
    "id": "faro-kyrka",
@@ -168,7 +172,9 @@
    "tags": [
     "Kyrkvigsel"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Trafikverkets avgiftsfria vägfärja Fårösundsleden från Fårösund, sex minuter."
   },
   {
    "id": "visby-domkyrka",
@@ -189,7 +195,9 @@
     "Kyrkvigsel",
     "Världsarv"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Gotlandsfärjan från Nynäshamn eller Oskarshamn, kyrkan ligger nära hamnen i Visby."
   },
   {
    "id": "wisby-hotel",
@@ -211,7 +219,9 @@
     "Boende"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/12/slottss-scaled.jpg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/12/slottss-scaled.jpg",
+   "pt": true,
+   "transit": "Gotlandsfärjan från Nynäshamn eller Oskarshamn till Visby hamn."
   },
   {
    "id": "gogotland",
@@ -232,7 +242,9 @@
     "Planering"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/03/20250528-264-scaled.jpg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/03/20250528-264-scaled.jpg",
+   "pt": true,
+   "transit": "Gotlandsfärjan från Nynäshamn eller Oskarshamn till Visby."
   },
   {
    "id": "hotell-hoga-kusten",
@@ -339,7 +351,9 @@
     "Boende"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/01/17567294827292.jpeg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/01/17567294827292.jpeg",
+   "pt": true,
+   "transit": "Waxholmsbolagets båt (linje 27) via Norrsund och Vaxholm, eller från Simpnäs."
   },
   {
    "id": "badholmen",
@@ -361,7 +375,9 @@
     "Vigsel utomhus",
     "Sommar"
    ],
-   "published": true
+   "published": true,
+   "pt": false,
+   "transit": "Strömmas båtar till Vaxholm med byte till M/S Djurgården 4. Ingen SL-båt hela vägen."
   },
   {
    "id": "bomans",
@@ -515,7 +531,9 @@
     "Sommar"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/bild-brollop-grinda-e1770761862145-2.jpg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/bild-brollop-grinda-e1770761862145-2.jpg",
+   "pt": true,
+   "transit": "Waxholmsbolagets båtar (SL-taxa) från Strömkajen i Stockholm och Vaxholm. Sommartid även Strömmas Cinderellabåtar."
   },
   {
    "id": "hotel-j",
@@ -538,7 +556,9 @@
     "Havsutsikt"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/05/MNO_8106.jpg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/05/MNO_8106.jpg",
+   "pt": true,
+   "transit": "SL:s pendelbåt linje 80 till Nacka strand, några minuters promenad. Även linje 83 från Slussen."
   },
   {
    "id": "haringe",
@@ -581,7 +601,9 @@
     "Boende"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/03/17279586815554-scaled.jpg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/03/17279586815554-scaled.jpg",
+   "pt": true,
+   "transit": "Waxholmsbolagets båt (linje 27) mot Arholma stannar vid Lidö."
   },
   {
    "id": "borgila",
@@ -693,7 +715,9 @@
    "instagram": "",
    "imgUrl": "",
    "premium": true,
-   "imgSrc": "pub/img/sandhamn.jpg"
+   "imgSrc": "pub/img/sandhamn.jpg",
+   "pt": true,
+   "transit": "Waxholmsbolagets båtar från Stavsnäs och Strömkajen. Sommartid även Strömmas Cinderellabåtar från Strandvägen."
   },
   {
    "id": "smadalaro",
@@ -759,7 +783,9 @@
     "Historisk miljö",
     "Fästning"
    ],
-   "published": true
+   "published": true,
+   "pt": false,
+   "transit": "Strömmas båtar till Vaxholm med byte till M/S Djurgården 4, eller den lilla färjan från Vaxholm."
   },
   {
    "id": "var-gard",
@@ -823,7 +849,9 @@
     "Skaldjur",
     "Ö"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Trafikverkets avgiftsfria vägfärja Lyrleden från Lyresten, tre minuter över sundet."
   },
   {
    "id": "carlsten",
@@ -845,7 +873,9 @@
     "Historisk miljö"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/09/17580297588350.jpeg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2025/09/17580297588350.jpeg",
+   "pt": true,
+   "transit": "Marstrandsfärjan från Koön, två minuter. Körs av Kungälvs kommun, Västtrafiks periodkort gäller."
   },
   {
    "id": "gottskar",
@@ -953,7 +983,9 @@
     "Skaldjur"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/04/Firefly-1-scaled.jpg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2024/04/Firefly-1-scaled.jpg",
+   "pt": false,
+   "transit": "Privat båttransfer från Smögen ingår vid bokning."
   },
   {
    "id": "strana",
@@ -1019,7 +1051,9 @@
     "Spa",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Västtrafiks båtar (linje 281/282) från Saltholmen, året runt. Zon A-biljett räcker. Bilfri ö."
   },
   {
    "id": "kyrkor-gbg",
@@ -1040,7 +1074,9 @@
     "Kyrkvigsel",
     "Ö"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Västtrafiks båtar 281–283 från Saltholmen (vissa turer från Stenpiren) till Styrsö, Donsö, Vrångö, Brännö och Asperö."
   },
   {
    "id": "lotshotellet",
@@ -1062,7 +1098,9 @@
     "Ö",
     "Bastu"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Västtrafiks personfärja linje 381 från Tuvesvik på Orust, cirka 40 minuter. Året runt, bilfri ö."
   },
   {
    "id": "bjorko",
@@ -1083,7 +1121,9 @@
     "Brygga",
     "Skaldjur"
    ],
-   "published": true
+   "published": true,
+   "pt": true,
+   "transit": "Trafikverkets avgiftsfria vägfärja Björköleden från Lilla Varholmen, eller Västtrafiks båt 296 från Öckerö."
   },
   {
    "id": "segelmakeriet",
@@ -1104,7 +1144,9 @@
     "Hamnmiljö"
    ],
    "published": true,
-   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/718043132_864030166777635_895029108612233274_n-scaled.jpg"
+   "imgUrl": "https://brollopsguiden.b-cdn.net/se/wp-content/uploads/2026/11/718043132_864030166777635_895029108612233274_n-scaled.jpg",
+   "pt": true,
+   "transit": "Marstrandsfärjan från Koön, två minuter. Körs av Kungälvs kommun, Västtrafiks periodkort gäller."
   },
   {
    "id": "uddevalla-batar",
@@ -1212,7 +1254,9 @@
     "Fyrö",
     "Ytterskärgården"
    ],
-   "published": true
+   "published": true,
+   "pt": false,
+   "transit": "Ingen kollektivtrafik. Sommartid går Strömmas utflyktsbåt M/S Carl Michael Bellman från Lilla Bommen, annars chartrad båt."
   },
   {
    "id": "vaderoarna",
@@ -1233,7 +1277,9 @@
     "Ytterskärgården",
     "Boende"
    ],
-   "published": true
+   "published": true,
+   "pt": false,
+   "transit": "Värdshusets egna båtar från Hamburgsund och Fjällbacka (förbokas), sommartid även M/S Donalda från Grebbestad."
   }
  ]
 }

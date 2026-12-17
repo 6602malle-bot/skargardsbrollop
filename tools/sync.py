@@ -15,7 +15,7 @@ def save_img(key, rel):
     if data.startswith('data:image/'): open(path, 'wb').write(base64.b64decode(data.split(',', 1)[1])); return True
     if data and os.path.isfile(data): open(path, 'wb').write(open(data, 'rb').read()); return True
     return False
-KEEP = ['name', 'type', 'region', 'area', 'lat', 'lng', 'guests', 'stay', 'boat', 'web', 'profile', 'email', 'instagram', 'src', 'desc', 'tags', 'published', 'imgUrl', 'premium']
+KEEP = ['name', 'type', 'region', 'area', 'lat', 'lng', 'guests', 'stay', 'boat', 'web', 'profile', 'email', 'instagram', 'src', 'desc', 'tags', 'published', 'imgUrl', 'premium', 'pt', 'transit']
 added = changed = removed = 0
 for d in db.get('places', []):
     i, x = d['id'], d.get('data') or {}

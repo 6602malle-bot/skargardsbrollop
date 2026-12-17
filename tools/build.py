@@ -137,7 +137,7 @@ for p in places:
     links = ''.join(f'<li><a href="{E(UTM(x, "seo-" + p["id"]) if k == "profile" else x)}" rel="noopener">{lbl}</a></li>' for k, lbl in (('profile', 'Profil på Bröllopsguiden'), ('web', 'Webbplats')) if (x := p.get(k)))
     b = (f'<div class="wrap" style="padding:40px 0"><p><a href="./">{NAME}</a> › <a href="skargard/{p["region"]}/">{E(r.get("name", ""))}</a></p>'
          f'<h1>{E(p["name"])}</h1><p>{E(tn)} · {E(p["area"])} · {E(r.get("name", ""))}</p><p>{E(p.get("desc"))}</p>'
-         + (f'<p>Upp till {p["guests"]} gäster.</p>' if p.get('guests') else '') + f'<ul>{links}</ul></div>')
+         + (f'<p>Upp till {p["guests"]} gäster.</p>' if p.get('guests') else '') + (f'<h2>Så tar ni er dit</h2><p>{E(p["transit"])}</p>' if p.get('transit') else '') + f'<ul>{links}</ul></div>')
     write(f"plats/{p['id']}/index.html", page(head(t, d, u, j, pimg(p)), b, base='../../', start=f"plats/{p['id']}")); urls.append((u, '0.6'))
 
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{E(u)}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n' for u, pr in urls) + '</urlset>\n')
